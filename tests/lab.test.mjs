@@ -128,6 +128,7 @@ for (const tf of [1.5, 5]) {
 	const { m } = await spice(latchScenario({ wiper: 3.5, fault: [[tf, true]], tEnd: tf + 1 }));
 	const sp = (m.INT.find((e) => !e.up)?.t ?? NaN) - tf;
 	const s = M.createState(), inp = M.defaultInputs();
+	inp.wiper = 3.5;
 	inp.power = false;
 	M.step(s, inp, 0.01);
 	inp.power = true;

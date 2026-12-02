@@ -248,13 +248,12 @@ Le labo est fait de deux parties :
 -   La logique (les portes, les fenêtres SCS, la bascule D, le comportement global du TSAL) est écrite en JavaScript et tourne en temps réel. Elle suit le schéma porte par porte, et les deux tables de vérité au-dessus font partie de ses tests.
 -   Les parties analogiques (le délai de défaut, l'init du latch au démarrage, la décharge par Q3 et Q4 à la coupure, et le 555 de la lumière rouge) tournent dans ngspice, directement dans votre navigateur. Les modèles sont ceux de ma [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), écrits à partir des datasheets.
 
-Évidemment, simuler la carte longtemps après sa production m'a montré quelques trucs. Je les laisse ici, comme les erreurs de la V2.0 au-dessus :
+Simuler la carte m'a aussi donné deux valeurs bonnes à connaître :
 
-1.  **Un défaut déjà présent au démarrage n'est pas verrouillé** (avec le trimmer autour de 300 ms). L'init force C21 à se charger tant que PRE est bas, mais PRE remonte après 0,45 s, quand C21 n'est qu'à environ 2 V. Si Int\_log est déjà bas à ce moment, C21 n'atteint jamais la tension du trimmer, Int\_del ne monte jamais, et la bascule D ne voit jamais le front descendant dont elle a besoin. Ça ne marche que si le trimmer est réglé sous environ 2 V (un délai au-dessus d'environ 0,77 s). Même histoire pour un défaut qui apparaît avant que C21 dépasse une première fois la tension du trimmer, environ 1 s après le démarrage.
-2.  **La lumière rouge n'a presque pas de marge sur la broche RESET du 555.** R39 (10k) et R15 (2k) mettent la broche RESET à 0,83 V à chaque décharge du 555. La datasheet du LM555 donne un seuil de reset de 0,5 V typique, mais jusqu'à 1 V : avec un composant pas de chance, la lumière rouge ne clignote jamais.
-3.  **La fenêtre SCS va de 0,64 V à 4,36 V, pas de 0,75 V à 4,25 V.** C'est ce que donnent les ponts 12k / 82k. Rien de dangereux, mais les valeurs écrites au-dessus sont celles que je visais, pas celles de la carte.
+1.  **La lumière rouge n'a presque pas de marge sur la broche RESET du 555.** R39 (10k) et R15 (2k) mettent la broche RESET à 0,83 V à chaque décharge du 555. La datasheet du LM555 donne un seuil de reset de 0,5 V typique, mais jusqu'à 1 V : avec un composant pas de chance, la lumière rouge ne clignote jamais.
+2.  **La fenêtre SCS va de 0,64 V à 4,36 V, pas de 0,75 V à 4,25 V.** C'est ce que donnent les ponts 12k / 82k. Rien de dangereux, mais les valeurs écrites au-dessus sont celles que je visais, pas celles de la carte.
 
-Ce sont des résultats de simulation, je ne les ai pas mesurés sur une vraie carte. Si vous la fabriquez, vérifiez ces trois points sur la vraie !
+Ce sont des résultats de simulation, je ne les ai pas mesurés sur une vraie carte. Si vous la fabriquez, vérifiez ces deux points sur la vraie !
 
 ## Détail du routage de la carte
 

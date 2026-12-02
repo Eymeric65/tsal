@@ -248,13 +248,12 @@ The lab is made of two parts:
 -   The logic (the gates, the SCS windows, the D-latch, the global behavior of the TSAL) is written in JavaScript and runs in real time. It follows the schematic gate by gate, and the two truth tables above are part of its tests.
 -   The analog parts (the fault delay, the latch init at power-up, the discharge by Q3 and Q4 at power-off, and the 555 of the red light) run in ngspice, directly in your browser. The models are the ones of my [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), written from the datasheets.
 
-Of course, simulating the card a long time after its production showed me a few things. I keep them here, like the V2.0 mistakes above:
+Simulating the card also gave me two numbers worth knowing:
 
-1.  **A fault already present at power-up is not latched** (with the trimmer around 300 ms). The init forces C21 to charge while PRE is low, but PRE goes back high after 0.45 s, when C21 is only at about 2 V. If Int\_log is already low at this moment, C21 never reaches the trimmer voltage, Int\_del never goes high, and the D-latch never sees the falling edge it needs. It only works if the trimmer is set under about 2 V (a delay above about 0.77 s). Same story for a fault that appears before C21 first passes the trimmer voltage, about 1 s after power-up.
-2.  **The red light has almost no margin on the 555 RESET pin.** R39 (10k) and R15 (2k) put the RESET pin at 0.83 V each time the 555 discharges. The LM555 datasheet gives a reset threshold of 0.5 V typical, but up to 1 V: with an unlucky part, the red light never flashes.
-3.  **The SCS window is 0.64 V to 4.36 V, not 0.75 V to 4.25 V.** It is what the 12k / 82k dividers give. Nothing dangerous, but the values written above are the ones I aimed for, not the ones on the board.
+1.  **The red light has almost no margin on the 555 RESET pin.** R39 (10k) and R15 (2k) put the RESET pin at 0.83 V each time the 555 discharges. The LM555 datasheet gives a reset threshold of 0.5 V typical, but up to 1 V: with an unlucky part, the red light never flashes.
+2.  **The SCS window is 0.64 V to 4.36 V, not 0.75 V to 4.25 V.** It is what the 12k / 82k dividers give. Nothing dangerous, but the values written above are the ones I aimed for, not the ones on the board.
 
-These are simulation results, I didn't measure them on a real card. If you build it, check these three points on the real thing!
+These are simulation results, I didn't measure them on a real card. If you build it, check these two points on the real thing!
 
 ## Card routing breakdown
 

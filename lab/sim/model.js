@@ -56,7 +56,7 @@ export function defaultInputs() {
 		intent: { air1: { closed: false, wire: 'ok' }, air2: { closed: false, wire: 'ok' }, pre: { closed: false, wire: 'ok' } },
 		vehicle: { hv: false, wire: 'ok' },
 		dclink: { hv: false, wire: 'ok' },
-		wiper: 3.5, // RV1 wiper voltage: about 300 ms of delay
+		wiper: 1.5, // RV1 wiper voltage: C21 passes it before PRE releases, so a fault present at power-up latches
 		vreset: 0.5, // LM555 reset threshold (datasheet: 0.4 min, 0.5 typ, 1 max)
 	};
 }

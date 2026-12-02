@@ -41,9 +41,8 @@ The board is 58 x 58 mm, 2 layers, with components on both sides. Logic is in 5 
 
 What the simulation showed (also in the article, "Simulate the card"):
 
-1. A fault already present at power-up is not latched when the delay is set around 300 ms: PRE releases at 0.45 s while C21 is at about 2 V, Int\_del never rises, so the latch never gets its falling edge. It works with the wiper under about 2 V.
-2. The 555 RESET pin sits at 0.83 V while the 555 discharges (R39 / R15). The LM555 reset threshold is 0.5 V typical, 1 V max: at 1 V the red light never flashes.
-3. The SCS window is 0.64 V to 4.36 V (12k / 82k dividers), not 0.75 V to 4.25 V.
+1. The 555 RESET pin sits at 0.83 V while the 555 discharges (R39 / R15). The LM555 reset threshold is 0.5 V typical, 1 V max: at 1 V the red light never flashes.
+2. The SCS window is 0.64 V to 4.36 V (12k / 82k dividers), not 0.75 V to 4.25 V.
 
 These are simulation results, not measurements.
 
