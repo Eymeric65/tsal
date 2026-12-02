@@ -1,0 +1,39 @@
+{
+	"$schema": "https://eymeric.me/schemas/chauquest/v1.json",
+	"schema": 1,
+	"slug": "tsal",
+	"tier": "dossier",
+	"side": "engineering",
+	"date": "2024-01-22",
+	"updated": "2026-12-02",
+	"title": {
+		"en": "In-depth review of the TSAL: design and explanation",
+		"fr": "Le TSAL en détail : conception et explications",
+		"ja": "TSALを徹底解説：設計と仕組み"
+	},
+	"summary": {
+		"en": "I aim to totally break down the TSAL of the Formula Student competition, in its V2.0 as sent to production. This card can be tricky to design for a beginning team.",
+		"fr": "Je veux décortiquer complètement le TSAL de la Formula Student, dans sa V2.0 envoyée en production. Pour une équipe débutante, cette carte peut être délicate à concevoir.",
+		"ja": "Formula Studentの大会で使うTSALを、製造に出したV2.0のまま細かく分解して説明します。立ち上げたばかりのチームにとって、この基板の設計はなかなか難しいものです。"
+	},
+	"cover": "docs/article/cover.webp",
+	"tags": ["analog-signal", "electronic-board", "formula-student", "fsg", "tsal"],
+	"repo": "https://github.com/Eymeric65/tsal",
+	"article": { "en": "dossier/en.md", "fr": "dossier/fr.md", "ja": "dossier/ja.md" },
+	"items": [
+		{
+			"kind": "experiment",
+			"id": "truth-tables",
+			"path": "lab/truth-tables/",
+			"display": "embed",
+			"title": { "en": "The two truth tables, clickable", "fr": "Les deux tables de vérité, cliquables", "ja": "2つの真理値表（クリックできます）" },
+			"summary": {
+				"en": "Set the relay, the intentional state and the measured voltage, and see when the green light latches off.",
+				"fr": "Réglez le relais, l'état intentionnel et la tension mesurée, et voyez quand la lumière verte se verrouille éteinte.",
+				"ja": "リレー、意図状態、測定電圧を切り替えて、緑ランプが消灯でラッチする条件を確かめられます。"
+			}
+		},
+		{ "kind": "repo", "url": "https://github.com/Eymeric65/tsal" }
+	],
+	"publish": ["docs/article/", "docs/TSAL-topdown.jpg", "lab/common/", "lab/truth-tables/"]
+}

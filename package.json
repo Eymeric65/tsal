@@ -1,0 +1,11 @@
+{
+  "name": "tsal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "figures": "node scripts/figures.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
