@@ -1,0 +1,139 @@
+<!doctype html>
+<html data-cq-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSAL truth tables</title>
+<link rel="icon" href="https://eymeric.me/favicon.svg" type="image/svg+xml">
+<!-- My brand comes from eymeric.me (not kept in this public repo); without it the page stays plain dark. -->
+<link rel="stylesheet" href="https://eymeric.me/kit/v1/brand.css">
+<script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
+<link rel="stylesheet" href="../common/theme.css">
+<style>
+	body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font-body); }
+	main { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+	section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-media); padding: 1rem; }
+	h2 { font: 600 1.05rem/1.3 var(--font-display); margin: 0.2rem 0 0.8rem; }
+	.controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.8rem; }
+	.controls label { display: grid; gap: 0.2rem; font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+	.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+	.seg button { all: unset; cursor: pointer; padding: 0.3rem 0.7rem; font: 0.85rem/1.2 var(--font-mono); color: var(--text); }
+	.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+	.seg button:focus-visible { outline: 2px solid var(--accent-other); outline-offset: -2px; }
+	table { width: 100%; border-collapse: collapse; font: 0.8rem/1.3 var(--font-mono); }
+	th, td { padding: 0.3rem 0.35rem; border-bottom: 1px solid var(--border); text-align: left; }
+	th { color: var(--muted); font-weight: 500; }
+	tr.on td { background: var(--prussian-soft); }
+	tr.on.bad td { background: var(--vermilion-soft); }
+	.verdict { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.8rem; font-weight: 600; }
+	.lamp { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--neutral-800); }
+	.verdict.bad .lamp { background: var(--vermilion); box-shadow: 0 0 0.7rem var(--vermilion); }
+	.verdict.ok .lamp { background: var(--prussian); }
+</style>
+<main>
+	<section id="relay">
+		<h2 data-t="relayTitle"></h2>
+		<div class="controls">
+			<label><span data-t="relay"></span><span class="seg" data-key="relay"><button data-v="closed" data-t="closed"></button><button data-v="opened" data-t="opened"></button></span></label>
+			<label><span data-t="int"></span><span class="seg" data-key="int"><button data-v="12">12V</button><button data-v="0">0V</button></span></label>
+		</div>
+		<table>
+			<thead><tr><th data-t="relay"></th><th>Int</th><th>Int_Logic</th><th>Rel_Logic</th><th>SCS</th></tr></thead>
+			<tbody></tbody>
+		</table>
+		<p class="verdict"><span class="lamp"></span><span class="text"></span></p>
+	</section>
+	<section id="voltage">
+		<h2 data-t="voltTitle"></h2>
+		<div class="controls">
+			<label><span data-t="air1"></span><span class="seg" data-key="air1"><button data-v="12">12V</button><button data-v="0">0V</button></span></label>
+			<label><span data-t="air2"></span><span class="seg" data-key="air2"><button data-v="12">12V</button><button data-v="0">0V</button></span></label>
+			<label><span data-t="measured"></span><span class="seg" data-key="volt"><button data-v="50">50 V</button><button data-v="0">0 V</button></span></label>
+		</div>
+		<table>
+			<thead><tr><th>VoltageAIR</th><th>IntDetect</th><th>VoltageAir_Logic</th><th>SCS</th></tr></thead>
+			<tbody></tbody>
+		</table>
+		<p class="verdict"><span class="lamp"></span><span class="text"></span></p>
+	</section>
+</main>
+<script type="module">
+	const TEXT = {
+		en: {
+			relayTitle: 'Relay vs intentional state', voltTitle: 'Voltage detection vs intentional state',
+			relay: 'Relay', int: 'Intentional (from VCU)', closed: 'Closed', opened: 'Opened',
+			air1: 'Intentional AIR 1', air2: 'Intentional AIR 2', measured: 'Measured on vehicle side',
+			ok: 'No issue', bad: 'Faulty: the green light latches off',
+			aux: 'No issue (the auxiliary contact is meant to be opened)', noInt: 'No issue (no voltage is intended)',
+		},
+		fr: {
+			relayTitle: 'Relais vs état intentionnel', voltTitle: 'Détection de tension vs état intentionnel',
+			relay: 'Relais', int: 'Intentionnel (du VCU)', closed: 'Fermé', opened: 'Ouvert',
+			air1: 'AIR 1 intentionnel', air2: 'AIR 2 intentionnel', measured: 'Mesuré côté véhicule',
+			ok: 'Pas de problème', bad: 'Défaut : la lumière verte se verrouille éteinte',
+			aux: 'Pas de problème (le contact auxiliaire doit être ouvert)', noInt: 'Pas de problème (aucune tension voulue)',
+		},
+		ja: {
+			relayTitle: 'リレーと意図状態', voltTitle: '電圧検出と意図状態',
+			relay: 'リレー', int: '意図状態（VCUから）', closed: '閉', opened: '開',
+			air1: 'AIR 1 意図状態', air2: 'AIR 2 意図状態', measured: '車両側の測定値',
+			ok: '問題なし', bad: '故障：緑ランプが消灯でラッチ',
+			aux: '問題なし（補助接点は開が正しい）', noInt: '問題なし（電圧は意図されていない）',
+		},
+	};
+	const lang = () => (TEXT[document.documentElement.lang] ? document.documentElement.lang : (TEXT[new URLSearchParams(location.search).get('lang')] ? new URLSearchParams(location.search).get('lang') : 'en'));
+	document.documentElement.lang = lang();
+	// The kit's language switch: change in place instead of reloading.
+	addEventListener('cq-lang', (e) => { if (TEXT[e.detail?.lang]) { e.preventDefault(); document.documentElement.lang = e.detail.lang; draw(); } });
+
+	const state = { relay: 'opened', int: '12', air1: '12', air2: '12', volt: '0' };
+	const RELAY_ROWS = [['closed', '12'], ['opened', '12'], ['closed', '0'], ['opened', '0']];
+	const VOLT_ROWS = [['50', 1], ['50', 0], ['0', 1], ['0', 0]];
+
+	function draw() {
+		const T = TEXT[lang()];
+		document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = T[el.dataset.t]));
+		document.querySelectorAll('.seg').forEach((seg) =>
+			seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(state[seg.dataset.key] === b.dataset.v))));
+
+		// Relay table: Int_Logic = intended closed, Rel_Logic = actually opened, SCS = both.
+		const relayRow = (relay, int) => {
+			const il = int === '12' ? 1 : 0, rl = relay === 'opened' ? 1 : 0;
+			return { il, rl, scs: il & rl, note: il & rl ? T.bad : relay === 'closed' && int === '0' ? T.aux : T.ok };
+		};
+		const rb = document.querySelector('#relay tbody');
+		rb.innerHTML = '';
+		for (const [relay, int] of RELAY_ROWS) {
+			const r = relayRow(relay, int), tr = rb.insertRow();
+			tr.className = (relay === state.relay && int === state.int ? 'on' : '') + (r.scs ? ' bad' : '');
+			for (const v of [T[relay], int + 'V', r.il, r.rl, r.scs]) tr.insertCell().textContent = v;
+		}
+		const cur = relayRow(state.relay, state.int);
+		setVerdict('#relay', cur.scs, cur.note);
+
+		// Voltage table: IntDetect = both AIRs intended closed, VoltageAir_Logic = no voltage seen.
+		const intDetect = state.air1 === '12' && state.air2 === '12' ? 1 : 0;
+		const vb = document.querySelector('#voltage tbody');
+		vb.innerHTML = '';
+		for (const [volt, id] of VOLT_ROWS) {
+			const vl = volt === '0' ? 1 : 0, scs = vl & id, tr = vb.insertRow();
+			tr.className = (volt === state.volt && id === intDetect ? 'on' : '') + (scs ? ' bad' : '');
+			for (const v of [volt + ' V', id, vl, scs]) tr.insertCell().textContent = v;
+		}
+		const vscs = (state.volt === '0' ? 1 : 0) & intDetect;
+		setVerdict('#voltage', vscs, vscs ? T.bad : intDetect ? T.ok : state.volt === '50' ? T.noInt : T.ok);
+	}
+	function setVerdict(sel, bad, text) {
+		const v = document.querySelector(`${sel} .verdict`);
+		v.className = 'verdict ' + (bad ? 'bad' : 'ok');
+		v.querySelector('.text').textContent = text;
+	}
+	document.querySelectorAll('.seg').forEach((seg) =>
+		seg.addEventListener('click', (e) => {
+			const b = e.target.closest('button');
+			if (!b) return;
+			state[seg.dataset.key] = b.dataset.v;
+			draw();
+		}));
+	draw();
+</script>
+</html>
