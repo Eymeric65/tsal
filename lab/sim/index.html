@@ -21,9 +21,27 @@
 	.head { padding: 1rem 1rem 0; max-width: 80rem; margin: 0 auto; }
 	.head h1 { font: 600 1.5rem/1.2 var(--font-display); margin: 0.2rem 0 0.4rem; }
 	.head p { margin: 0; color: var(--muted); max-width: 62rem; }
-	main, .tabs, .tabpanes { max-width: 80rem; margin: 0 auto; padding: 1rem; }
-	main { display: grid; gap: 1rem; grid-template-columns: minmax(22rem, 34rem) 1fr; align-items: start; }
-	@media (max-width: 52rem) { main { grid-template-columns: 1fr; } }
+	.layout { max-width: 104rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+	.work, .stack { display: grid; gap: 1rem; min-width: 0; }
+	.work { gap: 0; }
+	.work > [role=tabpanel], .viewer > [role=tabpanel] { border-top-left-radius: 0; }
+	.viewer { position: sticky; top: 0.5rem; height: calc(100dvh - 1rem); display: flex; flex-direction: column; min-width: 0; }
+	.viewer > .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+	.viewer .viewport, .viewer #three { flex: 1; height: auto; min-height: 0; }
+	@media (max-width: 60rem) {
+		.layout { grid-template-columns: 1fr; }
+		.viewer { position: static; height: 75vh; order: -1; }
+	}
+	[hidden] { display: none !important; }
+	.viewer .blockbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.3rem; flex: none; }
+	.viewer .blockbar button { white-space: nowrap; }
+	.viewer .help { flex: none; }
+	.signals { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.8rem; margin: 0.4rem 0 0; font-size: 0.82rem; }
+	.signals dt button { all: unset; cursor: pointer; font: 500 0.78rem/1.3 var(--font-mono); color: var(--accent-other); border-bottom: 1px dotted currentColor; }
+	.signals dt button:hover, .signals dt button:focus-visible { color: var(--text); }
+	.signals dd { margin: 0; color: var(--muted); }
+	.sigbox { margin-top: 0.5rem; }
+	.schelp { margin-top: 0.5rem; }
 	.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-media); padding: 0.9rem 1rem; }
 	h2 { font: 600 1.05rem/1.3 var(--font-display); margin: 0 0 0.6rem; }
 	h3 { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 1rem 0 0.35rem; }
@@ -58,11 +76,9 @@
 	canvas.scope { width: 100%; height: 17rem; display: block; }
 	.events { font: 0.72rem/1.4 var(--font-mono); color: var(--muted); max-height: 6.5rem; overflow: auto; margin: 0; padding: 0; list-style: none; }
 	.split { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center; }
-	.tabs { display: flex; gap: 0.3rem; padding-bottom: 0; flex-wrap: wrap; }
+	.tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 	.tabs button { all: unset; cursor: pointer; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-media) var(--radius-media) 0 0; font: 500 0.8rem/1.2 var(--font-mono); color: var(--muted); }
 	.tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); }
-	.tabpanes { padding-top: 0; }
-	.tabpanes > .panel { border-top-left-radius: 0; }
 	.scenarios { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
 	.params { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: end; margin-bottom: 0.6rem; }
 	.params label { display: grid; gap: 0.2rem; font: 0.72rem/1.2 var(--font-mono); color: var(--muted); }
@@ -79,7 +95,6 @@
 	.blockbar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
 	.blockbar button { all: unset; cursor: pointer; font: 0.72rem/1.2 var(--font-mono); padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
 	.blockbar button[aria-pressed="true"] { border-color: var(--accent-other); color: var(--accent-other); }
-	.tour { max-width: 78rem; margin: 1rem auto 0; }
 	#car details .row { grid-template-columns: 1fr auto; }
 	#car h3 { margin: 0.7rem 0 0.2rem; font-size: 0.85rem; }
 	.story { margin: 0.4rem 0 0; padding-left: 1.3rem; font-size: 0.88rem; }
@@ -122,76 +137,94 @@
 	<p data-t="intro"></p>
 </header>
 
-<section class="panel tour" id="tour">
-	<div class="split"><h2 data-t="tourTitle"></h2><button class="btn" id="tourStop" data-t="tourStop" hidden></button></div>
-	<p class="help" data-t="tourIntro"></p>
-	<div class="scenarios" id="tourList"></div>
-	<ol class="story" id="story"></ol>
-</section>
+<div class="layout">
+<div class="work">
+	<nav class="tabs" role="tablist">
+		<button role="tab" data-group="mode" data-tab="car" data-t="modeCar"></button>
+		<button role="tab" data-group="mode" data-tab="spice" data-t="tabSpice"></button>
+	</nav>
 
-<main>
-	<aside class="panel" id="car">
-		<h2 data-t="car"></h2>
-		<div class="split"><span><span class="help" data-t="lv"></span> <span class="seg" id="power"></span></span><button class="btn" id="cycle" data-t="cycle"></button></div>
-		<p class="help" data-t="carHelp"></p>
-		<div id="carsvg"></div>
-		<details>
-			<summary data-t="faults"></summary>
-			<h3 data-t="fRelays"></h3>
-			<div id="relayFaults"></div>
-			<h3 data-t="fSensors"></h3>
-			<div id="sensorFaults"></div>
-			<h3 data-t="cables"></h3>
-			<p class="help" data-t="cablesHelp"></p>
-			<div id="cables"></div>
-		</details>
-		<details>
-			<summary data-t="board"></summary>
-			<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
-			<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
-			<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
-		</details>
-	</aside>
+	<div role="tabpanel" data-group="mode" id="mode-car" class="stack">
+		<section class="panel tour" id="tour">
+			<div class="split"><h2 data-t="tourTitle"></h2><button class="btn" id="tourStop" data-t="tourStop" hidden></button></div>
+			<p class="help" data-t="tourIntro"></p>
+			<div class="scenarios" id="tourList"></div>
+			<ol class="story" id="story"></ol>
+		</section>
 
-	<section class="panel" id="tsal">
-		<h2 data-t="tsal"></h2>
-		<div class="lamps">
-			<div class="lamp green" id="lampGreen"><i></i><span data-t="green"></span></div>
-			<div class="lamp red" id="lampRed"><i></i><span data-t="red"></span></div>
-			<ul class="why" id="why"></ul>
-		</div>
-		<h3 data-t="leds"></h3>
-		<div class="leds" id="leds"></div>
-		<h3 data-t="scope"></h3>
-		<canvas class="scope" id="scope"></canvas>
-		<h3 data-t="events"></h3>
-		<ul class="events" id="events"></ul>
-	</section>
-</main>
+		<section class="panel" id="car">
+			<h2 data-t="car"></h2>
+			<div class="split"><span><span class="help" data-t="lv"></span> <span class="seg" id="power"></span></span><button class="btn" id="cycle" data-t="cycle"></button></div>
+			<p class="help" data-t="carHelp"></p>
+			<div id="carsvg"></div>
+			<details>
+				<summary data-t="faults"></summary>
+				<h3 data-t="fRelays"></h3>
+				<div id="relayFaults"></div>
+				<h3 data-t="fSensors"></h3>
+				<div id="sensorFaults"></div>
+				<h3 data-t="cables"></h3>
+				<p class="help" data-t="cablesHelp"></p>
+				<div id="cables"></div>
+			</details>
+			<details>
+				<summary data-t="board"></summary>
+				<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
+				<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
+				<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
+			</details>
+		</section>
 
-<nav class="tabs" role="tablist">
-	<button role="tab" data-tab="spice" data-t="tabSpice"></button>
-	<button role="tab" data-tab="3d" data-t="tab3d"></button>
-	<button role="tab" data-tab="sch" data-t="tabSch"></button>
-</nav>
-<div class="tabpanes">
-	<section class="panel" id="tab-spice" role="tabpanel">
+		<section class="panel" id="tsal">
+			<h2 data-t="tsal"></h2>
+			<div class="lamps">
+				<div class="lamp green" id="lampGreen"><i></i><span data-t="green"></span></div>
+				<div class="lamp red" id="lampRed"><i></i><span data-t="red"></span></div>
+				<ul class="why" id="why"></ul>
+			</div>
+			<h3 data-t="leds"></h3>
+			<div class="leds" id="leds"></div>
+			<h3 data-t="scope"></h3>
+			<canvas class="scope" id="scope"></canvas>
+			<details class="sigbox" open>
+				<summary data-t="signals"></summary>
+				<dl class="signals" id="scopeSignals"></dl>
+			</details>
+			<h3 data-t="events"></h3>
+			<ul class="events" id="events"></ul>
+		</section>
+	</div>
+
+	<section class="panel" role="tabpanel" data-group="mode" id="mode-spice" hidden>
 		<p class="help" data-t="spIntro"></p>
 		<div class="scenarios" id="scenarios"></div>
+		<p class="help schelp" id="scHelp"></p>
 		<div class="params" id="params"></div>
 		<div class="split"><span class="status" id="spStatus"></span><button class="btn primary" id="spRun" data-t="run"></button></div>
 		<canvas class="spice" id="spPlot"></canvas>
 		<p class="measure" id="spMeasure"></p>
+		<details class="sigbox" open>
+			<summary data-t="signals"></summary>
+			<dl class="signals" id="spSignals"></dl>
+		</details>
 	</section>
-	<section class="panel" id="tab-3d" role="tabpanel" hidden>
-		<p class="help" data-t="hint3d"></p>
-		<div id="three"><button class="btn primary" id="load3d" data-t="load3d"></button></div>
-	</section>
-	<section class="panel" id="tab-sch" role="tabpanel" hidden>
+</div>
+
+<aside class="viewer">
+	<nav class="tabs" role="tablist">
+		<button role="tab" data-group="view" data-tab="sch" data-t="tabSch"></button>
+		<button role="tab" data-group="view" data-tab="3d" data-t="tab3d"></button>
+	</nav>
+	<section class="panel" role="tabpanel" data-group="view" id="view-sch">
 		<p class="help" data-t="schHint"></p>
 		<div class="blockbar" id="blockbar"></div>
 		<div class="viewport" id="sch"></div>
 	</section>
+	<section class="panel" role="tabpanel" data-group="view" id="view-3d" hidden>
+		<p class="help" data-t="hint3d"></p>
+		<div id="three"><button class="btn primary" id="load3d" data-t="load3d"></button></div>
+	</section>
+</aside>
 </div>
 
 <script type="module" src="app.js"></script>

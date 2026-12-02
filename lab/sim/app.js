@@ -1,5 +1,6 @@
-// The lab page: guided tours on top, the car on the left (car.js, carview.js), the board's
-// reaction on the right (model.js, real time),
+// The lab page. Left: the car simulation (tours, the car of car.js / carview.js, the board's
+// reaction from model.js in real time) or the analog simulation (ngspice). Right, always shown:
+// the schematic or the 3D board. Below,
 // and three panes below: ngspice (spice.js in worker.js), the 3D board, the schematic.
 import * as M from './model.js';
 import { latchScenario, redScenario, edges } from './spice.js';
@@ -8,6 +9,7 @@ import { TEXT, lang, t } from './i18n.js';
 import { defaultCar, stepCar, carInputs, RELAYS } from './car.js';
 import { mountCar } from './carview.js';
 import { TOURS, runTour } from './tours.js';
+import { listSignals } from './signals.js';
 
 const $ = (s) => document.querySelector(s);
 const inp = M.defaultInputs();
@@ -334,6 +336,12 @@ function buildScenarioBar() {
 		})
 	);
 }
+function scenarioInfo() {
+	$('#scHelp').textContent = t(`${SCENARIOS[scenario].key}Help`);
+	const defaults = Object.fromEntries(SCENARIOS[scenario].params().map(([k, , d]) => [k, d]));
+	const lanes = SCENARIOS[scenario].build({ ...defaults, ...paramVals }).sc.lanes;
+	listSignals($('#spSignals'), lanes.map((l) => l.label), lang(), showBlock);
+}
 function buildParams() {
 	paramVals = {};
 	$('#params').replaceChildren(
@@ -352,6 +360,7 @@ function buildParams() {
 			return l;
 		})
 	);
+	scenarioInfo();
 }
 $('#spRun').onclick = async () => {
 	const s = SCENARIOS[scenario];
@@ -392,26 +401,32 @@ $('#spRun').onclick = async () => {
 
 // --- tabs, 3D, schematic ----------------------------------------------------------------------
 let board3d = null;
-let schematic = null;
-function openTab(id) {
-	document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
-	document.querySelectorAll('[role=tabpanel]').forEach((p) => (p.hidden = p.id !== `tab-${id}`));
-	if (id === 'sch' && !schematic) schematic = import('./schematic.js').then((m) => m.mount($('#sch'), $('#blockbar'), t));
+const schematic = import('./schematic.js').then((m) => m.mount($('#sch'), $('#blockbar'), t));
+function openTab(group, id) {
+	document.querySelectorAll(`[role=tab][data-group=${group}]`).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+	document.querySelectorAll(`[role=tabpanel][data-group=${group}]`).forEach((p) => (p.hidden = p.id !== `${group}-${id}`));
+	if (group === 'mode') refresh();
 }
-document.querySelectorAll('[role=tab]').forEach((b) => (b.onclick = () => openTab(b.dataset.tab)));
+document.querySelectorAll('[role=tab]').forEach((b) => (b.onclick = () => openTab(b.dataset.group, b.dataset.tab)));
 $('#load3d').onclick = async () => {
 	$('#load3d').disabled = true;
 	const m = await import('./board3d.js');
 	board3d = await m.mount($('#three'));
 };
+/** Shows a block of lab/blocks.json on the schematic (from a signal name or a #block= link). */
+async function showBlock(id) {
+	openTab('view', 'sch');
+	(await schematic).focus(id);
+	const v = $('.viewer');
+	if (v.getBoundingClientRect().bottom < 0 || v.getBoundingClientRect().top > innerHeight) v.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+const SCOPE_SIGNALS = () => ['Int_log', 'PRE · CLR', 'C21 · wiper', 'Int_del', 'INT', ['Green', t('green')], ['Red', t('red')]];
 
 // #block=<id>: open the schematic on that block (links from the article's figures).
 async function fromHash() {
 	const id = new URLSearchParams(location.hash.slice(1)).get('block');
 	if (!id) return;
-	openTab('sch');
-	(await schematic).focus(id);
-	$('#tab-sch').scrollIntoView({ block: 'start' });
+	await showBlock(id);
 }
 addEventListener('hashchange', fromHash);
 
@@ -420,6 +435,8 @@ function translate() {
 	document.documentElement.lang = lang();
 	document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
 	document.title = `${t('title')} · TSAL`;
+	listSignals($('#scopeSignals'), SCOPE_SIGNALS(), lang(), showBlock);
+	scenarioInfo();
 	refresh();
 }
 addEventListener('cq-lang', (e) => {
@@ -436,6 +453,7 @@ translate();
 buildTours();
 buildScenarioBar();
 buildParams();
-openTab('spice');
+openTab('mode', 'car');
+openTab('view', 'sch');
 fromHash();
 requestAnimationFrame(frame);
