@@ -241,7 +241,7 @@ La première version de cet article décrivait la V2.0 telle que je l'avais dess
 
 ## Simuler la carte
 
-La carte a maintenant son propre labo : **[ouvrir le labo TSAL](/lab/tsal/lab/sim/?lang=fr)**. Vous pouvez ouvrir ou fermer chaque relais, envoyer les états intentionnels comme le ferait le VCU, couper ou court-circuiter n'importe quel fil, et regarder les lumières verte et rouge réagir. Chaque figure de schéma au-dessus a aussi un lien qui ouvre le labo sur son bloc.
+La carte a maintenant son propre labo : **[ouvrir le labo TSAL](/lab/tsal/lab/sim/?lang=fr)**. La carte est dans une voiture, dessinée d'après le schéma du TSAC au-dessus : vous fermez les AIR et la précharge comme le ferait le VCU, le DC-link se charge, et les lumières verte et rouge réagissent. Des scénarios montrent un démarrage et un arrêt normaux, puis les pannes (relais bloqué ou soudé, capteur aveugle, câble coupé, panne à l'allumage), et vous pouvez casser des choses vous-même. Chaque figure de schéma au-dessus a aussi un lien qui ouvre le labo sur son bloc.
 
 Le labo est fait de deux parties :
 

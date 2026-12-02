@@ -22,7 +22,7 @@
 	.head h1 { font: 600 1.5rem/1.2 var(--font-display); margin: 0.2rem 0 0.4rem; }
 	.head p { margin: 0; color: var(--muted); max-width: 62rem; }
 	main, .tabs, .tabpanes { max-width: 80rem; margin: 0 auto; padding: 1rem; }
-	main { display: grid; gap: 1rem; grid-template-columns: minmax(20rem, 27rem) 1fr; align-items: start; }
+	main { display: grid; gap: 1rem; grid-template-columns: minmax(22rem, 34rem) 1fr; align-items: start; }
 	@media (max-width: 52rem) { main { grid-template-columns: 1fr; } }
 	.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-media); padding: 0.9rem 1rem; }
 	h2 { font: 600 1.05rem/1.3 var(--font-display); margin: 0 0 0.6rem; }
@@ -79,6 +79,41 @@
 	.blockbar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
 	.blockbar button { all: unset; cursor: pointer; font: 0.72rem/1.2 var(--font-mono); padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
 	.blockbar button[aria-pressed="true"] { border-color: var(--accent-other); color: var(--accent-other); }
+	.tour { max-width: 78rem; margin: 1rem auto 0; }
+	#car details .row { grid-template-columns: 1fr auto; }
+	#car h3 { margin: 0.7rem 0 0.2rem; font-size: 0.85rem; }
+	.story { margin: 0.4rem 0 0; padding-left: 1.3rem; font-size: 0.88rem; }
+	.story li { margin: 0.25rem 0; color: var(--muted); }
+	.story li.now { color: var(--text); }
+	.story li.now::marker { color: var(--accent-other); }
+	details { margin-top: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+	summary { cursor: pointer; font: 500 0.78rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+	.carsvg { width: 100%; height: auto; display: block; margin-top: 0.3rem; font-family: var(--font-mono); }
+	.carsvg .box { fill: none; stroke: var(--border); }
+	.carsvg .dashed { stroke-dasharray: 5 4; }
+	.carsvg .battery { fill: var(--neutral-800); stroke: var(--muted); }
+	.carsvg .part { fill: var(--surface); stroke: var(--muted); }
+	.carsvg .connector { fill: var(--neutral-800); stroke: var(--muted); }
+	.carsvg .off .connector { fill: none; stroke-dasharray: 3 3; }
+	.carsvg .wire, .carsvg .blade { stroke-width: 3; stroke-linecap: round; }
+	.carsvg .dead .wire { stroke: var(--neutral-800); }
+	.carsvg .warm .wire { stroke: color-mix(in oklab, var(--vermilion) 45%, var(--neutral-800)); }
+	.carsvg .live .wire { stroke: var(--vermilion); }
+	.carsvg .blade { stroke: var(--text); }
+	.carsvg .plate { stroke: var(--text); stroke-width: 3; }
+	.carsvg .dot { fill: var(--text); }
+	.carsvg text { fill: var(--text); font-size: 11px; }
+	.carsvg .small { font-size: 12px; }
+	.carsvg .tiny { font-size: 9.5px; fill: var(--muted); }
+	.carsvg .value { font-size: 14px; font-weight: 600; }
+	.carsvg .fault { font-size: 10px; fill: var(--vermilion); font-weight: 600; }
+	.carsvg .clickable { cursor: pointer; }
+	.carsvg .clickable:focus-visible { outline: 2px solid var(--accent-other); }
+	.carsvg .relaybtn rect { fill: var(--neutral-800); stroke: var(--border); }
+	.carsvg .relaybtn.on rect { fill: var(--accent); }
+	.carsvg .relaybtn.on text { fill: var(--on-accent); }
+	.carsvg .btnlabel { font-size: 11px; }
+	.carsvg .relaybtn:hover rect { stroke: var(--accent); }
 </style>
 
 <header class="head">
@@ -87,23 +122,35 @@
 	<p data-t="intro"></p>
 </header>
 
+<section class="panel tour" id="tour">
+	<div class="split"><h2 data-t="tourTitle"></h2><button class="btn" id="tourStop" data-t="tourStop" hidden></button></div>
+	<p class="help" data-t="tourIntro"></p>
+	<div class="scenarios" id="tourList"></div>
+	<ol class="story" id="story"></ol>
+</section>
+
 <main>
 	<aside class="panel" id="car">
 		<h2 data-t="car"></h2>
-		<h3 data-t="lv"></h3>
-		<div class="split"><span class="seg" id="power"></span><button class="btn" id="cycle" data-t="cycle"></button></div>
-		<h3 data-t="relays"></h3>
-		<p class="help" data-t="relaysHelp"></p>
-		<div id="relays"></div>
-		<h3 data-t="intents"></h3>
-		<p class="help" data-t="intentsHelp"></p>
-		<div id="intents"></div>
-		<h3 data-t="sensors"></h3>
-		<div id="sensors"></div>
-		<h3 data-t="board"></h3>
-		<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
-		<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
-		<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
+		<div class="split"><span><span class="help" data-t="lv"></span> <span class="seg" id="power"></span></span><button class="btn" id="cycle" data-t="cycle"></button></div>
+		<p class="help" data-t="carHelp"></p>
+		<div id="carsvg"></div>
+		<details>
+			<summary data-t="faults"></summary>
+			<h3 data-t="fRelays"></h3>
+			<div id="relayFaults"></div>
+			<h3 data-t="fSensors"></h3>
+			<div id="sensorFaults"></div>
+			<h3 data-t="cables"></h3>
+			<p class="help" data-t="cablesHelp"></p>
+			<div id="cables"></div>
+		</details>
+		<details>
+			<summary data-t="board"></summary>
+			<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
+			<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
+			<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
+		</details>
 	</aside>
 
 	<section class="panel" id="tsal">

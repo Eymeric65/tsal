@@ -241,7 +241,7 @@ The first version of this post described the V2.0 as I first drew it. Three thin
 
 ## Simulate the card
 
-The card now has its own lab: **[open the TSAL lab](/lab/tsal/lab/sim/?lang=en)**. You can open or close every relay, send the intentional states like the VCU would, cut or short any wire, and watch the green and red lights react. Every schematic figure above also has a link that opens the lab on its block.
+The card now has its own lab: **[open the TSAL lab](/lab/tsal/lab/sim/?lang=en)**. The card sits in a car, drawn after the TSAC schematic above: you close the AIRs and the precharge like the VCU would, the DC-link charges, and the green and red lights react. Guided tours show a normal start and stop, then the failures (stuck or welded relay, blind sensor, cut cable, fault at power-up), and you can break things yourself. Every schematic figure above also has a link that opens the lab on its block.
 
 The lab is made of two parts:
 

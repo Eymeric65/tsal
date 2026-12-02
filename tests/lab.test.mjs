@@ -169,5 +169,32 @@ for (const [vreset, flashes] of [
 	check('555 period: ngspice matches the RC formula', near(m.period, period, 0.01), `ngspice ${(m.period * 1000).toFixed(0)} ms, RC ${(period * 1000).toFixed(0)} ms`);
 }
 
+// Every guided tour: what each step says the TSAL shows is what the car + TSAL models give.
+{
+	const C = await import('../lab/sim/car.js');
+	const { TOURS, runTour } = await import('../lab/sim/tours.js');
+	for (const id of Object.keys(TOURS)) {
+		const r = runTour(id), s = M.createState(), inp = M.defaultInputs(), steps = r.tour.steps;
+		let out, red = false;
+		const bad = [];
+		const look = (k) => {
+			const got = { green: out.green, red, INT: out.INT };
+			for (const [x, v] of Object.entries(steps[k].expect)) if (got[x] !== v) bad.push(`${steps[k].say}: ${x} ${got[x]}`);
+		};
+		r.tick(0);
+		const total = steps.reduce((a, x) => a + x.wait, 0) + 2.5;
+		for (let t = 0; t < total; t += 1e-3) {
+			const prev = r.step;
+			if (r.tick(1e-3)) (look(prev), (red = false));
+			C.stepCar(r.car, 1e-3);
+			C.carInputs(r.car, inp);
+			out = M.step(s, inp, 1e-3);
+			red ||= out.red;
+		}
+		look(r.step);
+		check(`tour "${id}": the TSAL does what the text says`, !bad.length, bad.join(', '));
+	}
+}
+
 console.log(failed ? `\n${failed} failed` : '\nall passed');
 process.exit(failed ? 1 : 0);

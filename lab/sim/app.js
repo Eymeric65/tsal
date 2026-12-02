@@ -1,9 +1,13 @@
-// The lab page: controls on the left, the board's reaction on the right (model.js, real time),
+// The lab page: guided tours on top, the car on the left (car.js, carview.js), the board's
+// reaction on the right (model.js, real time),
 // and three panes below: ngspice (spice.js in worker.js), the 3D board, the schematic.
 import * as M from './model.js';
 import { latchScenario, redScenario, edges } from './spice.js';
 import { drawLanes } from './plot.js';
 import { TEXT, lang, t } from './i18n.js';
+import { defaultCar, stepCar, carInputs, RELAYS } from './car.js';
+import { mountCar } from './carview.js';
+import { TOURS, runTour } from './tours.js';
 
 const $ = (s) => document.querySelector(s);
 const inp = M.defaultInputs();
@@ -12,10 +16,11 @@ let speed = 1;
 let out = null;
 let powerBackAt = null; // sim time at which a power cycle switches back on
 
-// --- controls ---------------------------------------------------------------------------------
-const NAMES = { air1: 'AIR 1', air2: 'AIR 2', pre: 'Precharge' };
-const NETS = { air1: 'Int_AIR_1', air2: 'Int_AIR_2', pre: 'Int_PreCharge' };
+// --- controls: the car ------------------------------------------------------------------------
+const NAMES = { air1: 'AIR+', air2: 'AIR−', pre: 'Precharge' };
 const controls = []; // redraw functions
+let car = defaultCar();
+let tour = null; // a running tour (tours.js)
 
 function seg(el, options, get, set) {
 	el.replaceChildren(
@@ -29,57 +34,97 @@ function seg(el, options, get, set) {
 	);
 	controls.push(() => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(get())))));
 }
-function wireSelect(obj, choices) {
-	const s = document.createElement('select');
-	s.setAttribute('aria-label', 'wire');
-	for (const c of choices) {
-		const o = document.createElement('option');
-		o.value = c;
-		o.dataset.t = { ok: 'wireOk', cut: 'wireCut', gnd: 'wireGnd', vcc: 'wireVcc' }[c];
-		s.append(o);
-	}
-	s.onchange = () => ((obj.wire = s.value), refresh());
-	controls.push(() => ((s.value = obj.wire), s.classList.toggle('bad', obj.wire !== 'ok')));
-	return s;
-}
-function row(name, segOpts, get, set, wire, voltsOf) {
-	const r = document.createElement('div');
+// A labelled <select> on obj[key]; obj is looked up again each time, since a tour replaces the car.
+function pick(label, getObj, key, choices) {
+	const r = document.createElement('label');
 	r.className = 'row';
 	const n = document.createElement('span');
 	n.className = 'name';
-	n.textContent = name;
-	const sg = document.createElement('span');
-	sg.className = 'seg';
-	seg(sg, segOpts, get, set);
-	const box = document.createElement('span');
-	box.className = 'wirebox';
-	box.append(wire);
-	if (voltsOf) {
-		const v = document.createElement('span');
-		v.className = 'volts';
-		box.prepend(v);
-		controls.push(() => out && (v.textContent = `${voltsOf(out).toFixed(2)} V`));
+	n.textContent = label;
+	const s = document.createElement('select');
+	for (const [v, tk] of choices) {
+		const o = document.createElement('option');
+		o.value = v;
+		o.dataset.t = tk;
+		s.append(o);
 	}
-	r.append(n, sg, box);
+	s.onchange = () => ((getObj()[key] = s.value), refresh());
+	controls.push(() => ((s.value = getObj()[key]), s.classList.toggle('bad', getObj()[key] !== 'ok')));
+	r.append(n, s);
 	return r;
 }
+const WIRE = (...c) => c.map((v) => [v, { ok: 'wireOk', cut: 'wireCut', gnd: 'wireGnd', vcc: 'wireVcc' }[v]]);
 
-seg($('#power'), [[true, 'on'], [false, 'off']], () => inp.power, (v) => ((inp.power = v), (powerBackAt = null)));
+const carView = mountCar(
+	$('#carsvg'),
+	(k) => ((car.cmd[k] = !car.cmd[k]), refresh()),
+	() => ((car.plug = !car.plug), refresh()),
+	t
+);
+seg($('#power'), [[true, 'on'], [false, 'off']], () => car.lv, (v) => ((car.lv = v), (powerBackAt = null)));
 $('#cycle').onclick = () => {
-	inp.power = false;
+	car.lv = false;
 	powerBackAt = sim.t + 0.5;
 	refresh();
 };
-for (const k of ['air1', 'air2', 'pre']) {
-	const r = inp.relays[k];
-	$('#relays').append(row(NAMES[k], [[false, 'open'], [true, 'closed']], () => r.closed, (v) => (r.closed = v), wireSelect(r, ['ok', 'cut', 'gnd'])));
-	const i = inp.intent[k];
-	$('#intents').append(row(NAMES[k], [[false, 'open'], [true, 'closed']], () => i.closed, (v) => (i.closed = v), wireSelect(i, ['ok', 'cut', 'gnd', 'vcc']), (o) => o.n[NETS[k]]));
+for (const k of RELAYS) $('#relayFaults').append(pick(NAMES[k], () => car.relay, k, [['ok', 'relayOk'], ['welded', 'relayWelded'], ['stuck', 'relayStuck']]));
+const SENSE = [['ok', 'senseOk'], ['low', 'senseLow'], ['high', 'senseHigh']];
+$('#sensorFaults').append(pick('VoltageAIR (MES1)', () => car.vsense, 'fault', SENSE), pick('DC-link', () => car.dsense, 'fault', SENSE));
+for (const k of RELAYS) {
+	$('#cables').append(pick(`${NAMES[k]} · `, () => car.aux, k, WIRE('ok', 'cut', 'gnd')), pick(`${NAMES[k]} · `, () => car.intent, k, WIRE('ok', 'cut', 'gnd', 'vcc')));
 }
-$('#sensors').append(
-	row('VoltageAIR', [[false, 'below'], [true, 'above']], () => inp.vehicle.hv, (v) => (inp.vehicle.hv = v), wireSelect(inp.vehicle, ['ok', 'cut', 'gnd', 'vcc']), (o) => o.n.VoltageAIR),
-	row('DC-link', [[false, 'below'], [true, 'above']], () => inp.dclink.hv, (v) => (inp.dclink.hv = v), wireSelect(inp.dclink, ['ok', 'cut', 'gnd', 'vcc']), (o) => o.n.DC_Link_In)
-);
+$('#cables').append(pick('VoltageAIR', () => car.vsense, 'wire', WIRE('ok', 'cut', 'gnd', 'vcc')), pick('DC-link', () => car.dsense, 'wire', WIRE('ok', 'cut', 'gnd', 'vcc')));
+// The cable rows say which cable they are: "AIR+ · aux. contact", "AIR+ · VCU intention".
+controls.push(() => $('#cables').querySelectorAll('.row').forEach((r, i) => {
+	const n = r.querySelector('.name');
+	if (i < 6) n.textContent = `${NAMES[RELAYS[i >> 1]]} · ${t(i % 2 ? 'cIntent' : 'cAux')}`;
+}));
+controls.push(() => carView.update(car));
+
+// --- tours -------------------------------------------------------------------------------------
+function startTour(id) {
+	tour = runTour(id);
+	car = tour.car;
+	inp.wiper = 1.5;
+	sim = M.createState();
+	Object.values(hist).forEach((a) => (a.length = 0));
+	lastSample = -1;
+	shownEvents = 0;
+	$('#events').replaceChildren();
+	powerBackAt = null;
+	tour.tick(0);
+	buildTours();
+	refresh();
+}
+function stopTour() {
+	tour = null;
+	buildTours();
+}
+function buildTours() {
+	$('#tourList').replaceChildren(
+		...Object.entries(TOURS).map(([id, tr]) => {
+			const b = document.createElement('button');
+			b.className = 'btn';
+			b.dataset.t = tr.key;
+			b.textContent = t(tr.key);
+			const on = tour?.tour === tr;
+			b.setAttribute('aria-pressed', String(on));
+			if (on) b.classList.add('primary');
+			b.onclick = () => startTour(id);
+			return b;
+		})
+	);
+	$('#tourStop').hidden = !tour;
+	drawStory();
+}
+function drawStory() {
+	if (!tour) return void $('#story').replaceChildren();
+	$('#story').replaceChildren(
+		...tour.tour.steps.slice(0, tour.step + 1).map((st, i) => Object.assign(document.createElement('li'), { textContent: t(st.say), className: i === tour.step ? 'now' : '' }))
+	);
+}
+$('#tourStop').onclick = stopTour;
+
 const wiper = $('#wiper'), vreset = $('#vreset');
 wiper.value = inp.wiper;
 vreset.value = inp.vreset;
@@ -114,7 +159,10 @@ function frame(now) {
 	const dt = Math.min(0.25, (now - last) / 1000) * speed;
 	last = now;
 	for (let k = 0; k < Math.round(dt / 1e-3); k++) {
-		if (powerBackAt != null && sim.t >= powerBackAt) (inp.power = true), (powerBackAt = null), refresh();
+		if (powerBackAt != null && sim.t >= powerBackAt) (car.lv = true), (powerBackAt = null), refresh();
+		if (tour?.tick(1e-3)) drawStory(), refresh();
+		stepCar(car, 1e-3);
+		carInputs(car, inp);
 		out = M.step(sim, inp, 1e-3);
 		if (sim.t - lastSample >= 0.005) {
 			lastSample = sim.t;
@@ -144,6 +192,7 @@ function draw() {
 		ledEls[ref].style.boxShadow = lit ? `0 0 ${0.6 * lit}rem var(--led)` : '';
 	}
 	board3d?.update(out);
+	carView.update(car);
 	drawLanes($('#scope'), {
 		x: hist.t,
 		window: [Math.max(0, sim.t - HIST), Math.max(HIST, sim.t)],
@@ -176,8 +225,8 @@ function whyList() {
 	if (!out.powered) add('rOff');
 	else {
 		const { n, L } = out;
-		const closed = Object.entries({ air1: n.AIR_1, air2: n.AIR_2, pre: n.PreCharge }).filter(([, v]) => v < M.TTL).map(([k]) => NAMES[k]);
-		if (closed.length) add('rRelays', { list: closed.join(', ') });
+		const closedList = Object.entries({ air1: n.AIR_1, air2: n.AIR_2, pre: n.PreCharge }).filter(([, v]) => v < M.TTL).map(([k]) => NAMES[k]);
+		if (closedList.length) add('rRelays', { list: closedList.join(', ') });
 		if (n.VoltageAIR <= M.TTL) add('rVehicle');
 		const scsBad = Object.entries(L.scs).filter(([, ok]) => !ok).map(([k]) => k);
 		if (scsBad.length) add('rScs', { list: scsBad.join(', ') }, true);
@@ -379,10 +428,12 @@ addEventListener('cq-lang', (e) => {
 		document.documentElement.lang = e.detail.lang;
 		translate();
 		schematic?.then((s) => s.translate());
+		buildTours();
 	}
 });
 
 translate();
+buildTours();
 buildScenarioBar();
 buildParams();
 openTab('spice');

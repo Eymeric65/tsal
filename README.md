@@ -34,6 +34,7 @@ The board is 58 x 58 mm, 2 layers, with components on both sides. Logic is in 5 
 
 `lab/sim/` is a page that simulates the whole card (on my site: [eymeric.me/lab/tsal/lab/sim/](https://eymeric.me/lab/tsal/lab/sim/)). Plain HTML and JavaScript modules, no build step: serve the repo root with any static server (`python3 -m http.server`) and open `/lab/sim/`.
 
+- `car.js`, `carview.js`: the car around the card, after the TSAC figure: battery, AIR+, AIR−, precharge through R1, the HV connector and the inverter's DC-link. The VCU commands are the intentional states; the voltages follow (precharge, discharge after shutdown). `tours.js`: the guided tours, checked by the tests.
 - `model.js`: the card as logic and RCs, read from the schematic: the AHCT gates (1.4 V threshold), the LM393 windows, the SN74HCS72, the fault delay (R19 / C21 against RV1), PRE / CLR at power-up, the 555. It runs in real time. The only number taken from ngspice is how fast Q3 / Q4 empty C22 / C23 at power-off.
 - `spice.js`: the analog blocks as ngspice netlists with the board's values: the delay, the latch and its power-up, the power cycle, the red light. They run in the browser with [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) (ngspice in WebAssembly, loaded from jsdelivr) and the models of [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), copied in `lab/sim/models/`.
 - `board.glb.gz`: the 3D board, from `npm run board`. The PCB points at vendor 3D models I don't ship, the script swaps them for the standard KiCad model of the same package.
