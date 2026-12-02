@@ -23,11 +23,29 @@ The board is 58 x 58 mm, 2 layers, with components on both sides. Logic is in 5 
 |---|---|
 | `kicad/` | KiCad 8 project: schematic (one A3 sheet), PCB and project file. Symbols and footprints are embedded in the files, so it opens without my libraries. |
 | `gerbers/` | Gerber and drill files generated on 2024-10-12, the ones sent to production. |
-| `docs/schematic.svg` | Picture of the schematic, to read it without KiCad. |
+| `docs/schematic.svg` | The schematic exported by KiCad (`npm run figures`), to read it without KiCad. |
 | `docs/article/` | Images of the article. `docs/article/blocks/` is generated from the KiCad files by `npm run figures` (needs `kicad-cli`). |
 | `dossier/` | The article, in English, French and Japanese. |
-| `lab/` | The interactive pieces shown under the article (for now: the two truth tables, clickable). |
+| `lab/` | The interactive pieces: `lab/sim/` is the TSAL lab (below), `lab/truth-tables/` the two truth tables, clickable. `lab/blocks.json` lists the blocks of the schematic. |
+| `scripts/`, `tests/` | `npm run figures`, `npm run board` (the lab's 3D board), `npm test` (the lab's model against the truth tables and against ngspice). |
 | `chauquest.json` | How my site pulls the article and the lab from this repo. |
+
+## The lab
+
+`lab/sim/` is a page that simulates the whole card (on my site: [eymeric.me/lab/tsal/lab/sim/](https://eymeric.me/lab/tsal/lab/sim/)). Plain HTML and JavaScript modules, no build step: serve the repo root with any static server (`python3 -m http.server`) and open `/lab/sim/`.
+
+- `model.js`: the card as logic and RCs, read from the schematic: the AHCT gates (1.4 V threshold), the LM393 windows, the SN74HCS72, the fault delay (R19 / C21 against RV1), PRE / CLR at power-up, the 555. It runs in real time. The only number taken from ngspice is how fast Q3 / Q4 empty C22 / C23 at power-off.
+- `spice.js`: the analog blocks as ngspice netlists with the board's values: the delay, the latch and its power-up, the power cycle, the red light. They run in the browser with [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) (ngspice in WebAssembly, loaded from jsdelivr) and the models of [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), copied in `lab/sim/models/`.
+- `board.glb.gz`: the 3D board, from `npm run board`. The PCB points at vendor 3D models I don't ship, the script swaps them for the standard KiCad model of the same package.
+- `npm test` checks the model against the two truth tables of the article, and against ngspice on the same scenarios (power-up with and without a fault, the delay, the power cycle, the 555).
+
+What the simulation showed (also in the article, "Simulate the card"):
+
+1. A fault already present at power-up is not latched when the delay is set around 300 ms: PRE releases at 0.45 s while C21 is at about 2 V, Int\_del never rises, so the latch never gets its falling edge. It works with the wiper under about 2 V.
+2. The 555 RESET pin sits at 0.83 V while the 555 discharges (R39 / R15). The LM555 reset threshold is 0.5 V typical, 1 V max: at 1 V the red light never flashes.
+3. The SCS window is 0.64 V to 4.36 V (12k / 82k dividers), not 0.75 V to 4.25 V.
+
+These are simulation results, not measurements.
 
 ## Changes since the first version of the article
 
@@ -40,8 +58,7 @@ The first version of the article described the first V2.0. Three things changed 
 ## What is missing
 
 - There is no bill of materials here. The one from the article was exported before the three resistors above were added, so I preferred to remove it than to give a wrong one. Export it again from KiCad.
-- The 3D models of the components are not included, the 3D view of KiCad will be mostly empty.
-- `docs/schematic.svg` is drawn by a small script and not by KiCad. The wiring is exact, but some labels overlap. In case of doubt, open the KiCad file (or the block figures in `docs/article/blocks/`, which are exported by KiCad).
+- The 3D models of the components are not included, the 3D view of KiCad will be mostly empty (`npm run board` makes a 3D model with standard KiCad parts instead).
 - There is no test report of this exact version here.
 
 ## Thanks

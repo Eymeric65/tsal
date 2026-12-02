@@ -1,0 +1,150 @@
+<!doctype html>
+<html data-cq-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSAL lab</title>
+<link rel="icon" href="https://eymeric.me/favicon.svg" type="image/svg+xml">
+<!-- My brand comes from eymeric.me (not kept in this public repo); without it the page stays plain dark. -->
+<link rel="stylesheet" href="https://eymeric.me/kit/v1/brand.css">
+<script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
+<link rel="stylesheet" href="../common/theme.css">
+<script type="importmap">
+	{ "imports": {
+		"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+		"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+	} }
+</script>
+<style>
+	:root { --lamp-green: #3fd47a; --lamp-red: var(--vermilion); --led: #ff5a3c; }
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font-body); }
+	.head { padding: 1rem 1rem 0; max-width: 80rem; margin: 0 auto; }
+	.head h1 { font: 600 1.5rem/1.2 var(--font-display); margin: 0.2rem 0 0.4rem; }
+	.head p { margin: 0; color: var(--muted); max-width: 62rem; }
+	main, .tabs, .tabpanes { max-width: 80rem; margin: 0 auto; padding: 1rem; }
+	main { display: grid; gap: 1rem; grid-template-columns: minmax(20rem, 27rem) 1fr; align-items: start; }
+	@media (max-width: 52rem) { main { grid-template-columns: 1fr; } }
+	.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-media); padding: 0.9rem 1rem; }
+	h2 { font: 600 1.05rem/1.3 var(--font-display); margin: 0 0 0.6rem; }
+	h3 { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 1rem 0 0.35rem; }
+	.help { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.4rem; }
+	.row { display: grid; grid-template-columns: 5.4rem auto 1fr; gap: 0.4rem; align-items: center; margin: 0.25rem 0; }
+	.row .name { font: 0.8rem/1.2 var(--font-mono); }
+	.row .volts { font: 0.72rem/1 var(--font-mono); color: var(--muted); text-align: right; white-space: nowrap; }
+	.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+	.seg button { all: unset; cursor: pointer; white-space: nowrap; padding: 0.22rem 0.5rem; font: 0.78rem/1.2 var(--font-mono); color: var(--text); }
+	.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+	.seg button:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent-other); outline-offset: -2px; }
+	select { max-width: 7.5rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: 0.75rem/1.2 var(--font-mono); padding: 0.15rem 0.25rem; }
+	select.bad { border-color: var(--vermilion); color: var(--vermilion); }
+	.wirebox { display: flex; gap: 0.35rem; align-items: center; justify-content: end; }
+	input[type="range"] { width: 100%; accent-color: var(--accent); }
+	.btn { all: unset; cursor: pointer; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.3rem 0.7rem; font: 0.8rem/1.2 var(--font-mono); }
+	.btn:hover { border-color: var(--accent); }
+	.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+	.btn[disabled] { opacity: 0.5; cursor: progress; }
+	.lamps { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 0.6rem; }
+	.lamp { display: grid; justify-items: center; gap: 0.25rem; font: 0.75rem/1 var(--font-mono); color: var(--muted); }
+	.lamp i { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--neutral-800); border: 2px solid var(--border); transition: background 60ms, box-shadow 60ms; }
+	.lamp.green.on i { background: var(--lamp-green); box-shadow: 0 0 1.6rem var(--lamp-green); }
+	.lamp.red.on i { background: var(--lamp-red); box-shadow: 0 0 1.6rem var(--lamp-red); }
+	.why { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
+	.why li { margin: 0.15rem 0; }
+	.why li.bad { color: var(--vermilion); }
+	.leds { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.3rem 0.8rem; }
+	.led { display: flex; gap: 0.45rem; align-items: center; font: 0.75rem/1.2 var(--font-mono); }
+	.led i { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--neutral-800); }
+	.led b { font-weight: 400; color: var(--muted); }
+	canvas.scope { width: 100%; height: 17rem; display: block; }
+	.events { font: 0.72rem/1.4 var(--font-mono); color: var(--muted); max-height: 6.5rem; overflow: auto; margin: 0; padding: 0; list-style: none; }
+	.split { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center; }
+	.tabs { display: flex; gap: 0.3rem; padding-bottom: 0; flex-wrap: wrap; }
+	.tabs button { all: unset; cursor: pointer; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-media) var(--radius-media) 0 0; font: 500 0.8rem/1.2 var(--font-mono); color: var(--muted); }
+	.tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); }
+	.tabpanes { padding-top: 0; }
+	.tabpanes > .panel { border-top-left-radius: 0; }
+	.scenarios { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+	.params { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: end; margin-bottom: 0.6rem; }
+	.params label { display: grid; gap: 0.2rem; font: 0.72rem/1.2 var(--font-mono); color: var(--muted); }
+	.params input[type="number"] { width: 6rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.2rem 0.3rem; font: 0.8rem var(--font-mono); }
+	canvas.spice { width: 100%; height: 24rem; display: block; margin-top: 0.4rem; }
+	.measure { font: 0.8rem/1.5 var(--font-mono); margin: 0.4rem 0 0; }
+	.status { font: 0.75rem var(--font-mono); color: var(--muted); }
+	.viewport { position: relative; height: min(70vh, 40rem); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--neutral-50, #eee); touch-action: none; cursor: grab; }
+	.viewport.dragging { cursor: grabbing; }
+	.viewport img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; will-change: transform; }
+	.viewport .mark { position: absolute; border: 2px solid var(--vermilion); border-radius: 4px; pointer-events: none; transform-origin: 0 0; }
+	#three { height: min(70vh, 40rem); border: 1px solid var(--border); border-radius: var(--radius); display: grid; place-items: center; background: var(--bg); }
+	#three canvas { display: block; width: 100%; height: 100%; }
+	.blockbar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+	.blockbar button { all: unset; cursor: pointer; font: 0.72rem/1.2 var(--font-mono); padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
+	.blockbar button[aria-pressed="true"] { border-color: var(--accent-other); color: var(--accent-other); }
+</style>
+
+<header class="head">
+	<p class="eyebrow">TSAL V2.0</p>
+	<h1 data-t="title"></h1>
+	<p data-t="intro"></p>
+</header>
+
+<main>
+	<aside class="panel" id="car">
+		<h2 data-t="car"></h2>
+		<h3 data-t="lv"></h3>
+		<div class="split"><span class="seg" id="power"></span><button class="btn" id="cycle" data-t="cycle"></button></div>
+		<h3 data-t="relays"></h3>
+		<p class="help" data-t="relaysHelp"></p>
+		<div id="relays"></div>
+		<h3 data-t="intents"></h3>
+		<p class="help" data-t="intentsHelp"></p>
+		<div id="intents"></div>
+		<h3 data-t="sensors"></h3>
+		<div id="sensors"></div>
+		<h3 data-t="board"></h3>
+		<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
+		<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
+		<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
+	</aside>
+
+	<section class="panel" id="tsal">
+		<h2 data-t="tsal"></h2>
+		<div class="lamps">
+			<div class="lamp green" id="lampGreen"><i></i><span data-t="green"></span></div>
+			<div class="lamp red" id="lampRed"><i></i><span data-t="red"></span></div>
+			<ul class="why" id="why"></ul>
+		</div>
+		<h3 data-t="leds"></h3>
+		<div class="leds" id="leds"></div>
+		<h3 data-t="scope"></h3>
+		<canvas class="scope" id="scope"></canvas>
+		<h3 data-t="events"></h3>
+		<ul class="events" id="events"></ul>
+	</section>
+</main>
+
+<nav class="tabs" role="tablist">
+	<button role="tab" data-tab="spice" data-t="tabSpice"></button>
+	<button role="tab" data-tab="3d" data-t="tab3d"></button>
+	<button role="tab" data-tab="sch" data-t="tabSch"></button>
+</nav>
+<div class="tabpanes">
+	<section class="panel" id="tab-spice" role="tabpanel">
+		<p class="help" data-t="spIntro"></p>
+		<div class="scenarios" id="scenarios"></div>
+		<div class="params" id="params"></div>
+		<div class="split"><span class="status" id="spStatus"></span><button class="btn primary" id="spRun" data-t="run"></button></div>
+		<canvas class="spice" id="spPlot"></canvas>
+		<p class="measure" id="spMeasure"></p>
+	</section>
+	<section class="panel" id="tab-3d" role="tabpanel" hidden>
+		<p class="help" data-t="hint3d"></p>
+		<div id="three"><button class="btn primary" id="load3d" data-t="load3d"></button></div>
+	</section>
+	<section class="panel" id="tab-sch" role="tabpanel" hidden>
+		<p class="help" data-t="schHint"></p>
+		<div class="blockbar" id="blockbar"></div>
+		<div class="viewport" id="sch"></div>
+	</section>
+</div>
+
+<script type="module" src="app.js"></script>

@@ -92,7 +92,7 @@ Now we will go through every system and explain its behavior. A small warning be
 <!-- figure:power -->
 <figure class="tsal-fig" id="fig-power">
   <a href="/lab/tsal/docs/article/blocks/power-full.webp"><img src="../docs/article/blocks/power.webp" alt="Power supply: 12 V in, 5 V for the logic" loading="lazy" /></a>
-  <figcaption>Power supply: 12 V in, 5 V for the logic · <a href="/lab/tsal/docs/article/blocks/power-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Power supply: 12 V in, 5 V for the logic · <a href="/lab/tsal/docs/article/blocks/power-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=power">Open in the lab ▶</a></figcaption>
 </figure>
 
 The card is powered with the 12 V of the low voltage system. A small DC/DC converter (TSR 2-2450) gives the 5 V for all the logic.
@@ -102,7 +102,7 @@ The card is powered with the 12 V of the low voltage system. A small DC/DC conve
 <!-- figure:relay-inputs -->
 <figure class="tsal-fig" id="fig-relay-inputs">
   <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp"><img src="../docs/article/blocks/relay-inputs.webp" alt="Relay inputs (non SCS) and their LEDs" loading="lazy" /></a>
-  <figcaption>Relay inputs (non SCS) and their LEDs · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Relay inputs (non SCS) and their LEDs · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=relay-inputs">Open in the lab ▶</a></figcaption>
 </figure>
 
 This system detects the state of each secondary relay contact. We send 5 V to one end of the relay contact through a resistor, and if it is pulled down it means that the relay is closed. 5 V means relay opened and 0 V means relay closed. An LED is implemented in a way that when the relay is closed the LED lights up.
@@ -112,13 +112,13 @@ This system detects the state of each secondary relay contact. We send 5 V to on
 <!-- figure:intentional-input -->
 <figure class="tsal-fig" id="fig-intentional-input">
   <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp"><img src="../docs/article/blocks/intentional-input.webp" alt="Intentional inputs from the VCU, the DC-link connector, and the pull-downs" loading="lazy" /></a>
-  <figcaption>Intentional inputs from the VCU, the DC-link connector, and the pull-downs · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Intentional inputs from the VCU, the DC-link connector, and the pull-downs · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=intentional-input">Open in the lab ▶</a></figcaption>
 </figure>
 
 <!-- figure:input-buffer -->
 <figure class="tsal-fig" id="fig-input-buffer">
   <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp"><img src="../docs/article/blocks/input-buffer.webp" alt="Input buffers" loading="lazy" /></a>
-  <figcaption>Input buffers · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Input buffers · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=input-buffer">Open in the lab ▶</a></figcaption>
 </figure>
 
 The rules state that all the other inputs of the card need to be SCS rule compliant. The explanation of this section will be pretty quick because this [implementation of SCS signal](/en/chauquest/fs-scs-how-to-detect-open-circuit-in-analog-signal/) has already been detailed in another article.
@@ -130,7 +130,7 @@ The rules state that all the other inputs of the card need to be SCS rule compli
 <!-- figure:scs-compliance -->
 <figure class="tsal-fig" id="fig-scs-compliance">
   <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp"><img src="../docs/article/blocks/scs-compliance.webp" alt="SCS window (0.75 V to 4.25 V) and DC-link detection, with R39, R41 and R42 of V2.0" loading="lazy" /></a>
-  <figcaption>SCS window (0.75 V to 4.25 V) and DC-link detection, with R39, R41 and R42 of V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>SCS window (0.75 V to 4.25 V) and DC-link detection, with R39, R41 and R42 of V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=scs-compliance">Open in the lab ▶</a></figcaption>
 </figure>
 
 This is also the block where the DC-link signal is read for the red light, and where V2.0 changed the most (see *What changed in V2.0* below).
@@ -140,7 +140,7 @@ This is also the block where the DC-link signal is read for the red light, and w
 <!-- figure:red-light -->
 <figure class="tsal-fig" id="fig-red-light">
   <a href="/lab/tsal/docs/article/blocks/red-light-full.webp"><img src="../docs/article/blocks/red-light.webp" alt="Red light: NE555 flashing and NMOS driver" loading="lazy" /></a>
-  <figcaption>Red light: NE555 flashing and NMOS driver · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Red light: NE555 flashing and NMOS driver · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=red-light">Open in the lab ▶</a></figcaption>
 </figure>
 
 The red light lighting mechanism needs to be totally separated from the green light mechanism. This contraption is based on an NE555 for timing. We trigger an NMOS to directly power drive the red light.
@@ -154,7 +154,7 @@ The rules state that the green light should have a latching mechanism. This mech
 <!-- figure:logic -->
 <figure class="tsal-fig" id="fig-logic">
   <a href="/lab/tsal/docs/article/blocks/logic-full.webp"><img src="../docs/article/blocks/logic.webp" alt="Lighting condition and fault detection logic" loading="lazy" /></a>
-  <figcaption>Lighting condition and fault detection logic · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Lighting condition and fault detection logic · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=logic">Open in the lab ▶</a></figcaption>
 </figure>
 
 The green light condition is just an AND between all 4 inputs. An LED is implemented in a way that it lights up when the condition is valid.
@@ -173,13 +173,13 @@ An LED is implemented in a way that it lights up when an error is detected (NOR 
 <!-- figure:latch-init -->
 <figure class="tsal-fig" id="fig-latch-init">
   <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp"><img src="../docs/article/blocks/latch-init.webp" alt="D-latch init mechanism" loading="lazy" /></a>
-  <figcaption>D-latch init mechanism · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>D-latch init mechanism · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=latch-init">Open in the lab ▶</a></figcaption>
 </figure>
 
 <!-- figure:latch -->
 <figure class="tsal-fig" id="fig-latch">
   <a href="/lab/tsal/docs/article/blocks/latch-full.webp"><img src="../docs/article/blocks/latch.webp" alt="Discharge at init (Q3, Q4)" loading="lazy" /></a>
-  <figcaption>Discharge at init (Q3, Q4) · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Discharge at init (Q3, Q4) · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=latch">Open in the lab ▶</a></figcaption>
 </figure>
 
 The latching and the D-latch init mechanism are designed in a way that the latching can be reset only thanks to an LV power cycle. The system is based on a standard automotive D-latch (SN74HCS72-Q1).
@@ -198,7 +198,7 @@ The Formula Student rules state that we can have a delay between the fault and i
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
   <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Fault delay (about 300 ms, set with the trimmer)" loading="lazy" /></a>
-  <figcaption>Fault delay (about 300 ms, set with the trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Fault delay (about 300 ms, set with the trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=delay">Open in the lab ▶</a></figcaption>
 </figure>
 
 This system delays "Int log" by a value that we can choose with the variable resistor (around 300 ms). An LED is implemented in a way that it lights up when INT is low (system triggered).
@@ -208,7 +208,7 @@ This system delays "Int log" by a value that we can choose with the variable res
 <!-- figure:green-driver -->
 <figure class="tsal-fig" id="fig-green-driver">
   <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp"><img src="../docs/article/blocks/green-driver.webp" alt="Green light driver (push-pull)" loading="lazy" /></a>
-  <figcaption>Green light driver (push-pull) · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Green light driver (push-pull) · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=green-driver">Open in the lab ▶</a></figcaption>
 </figure>
 
 A comparison is done between the latching result and the lighting condition to drive a MOSFET.
@@ -218,7 +218,7 @@ A comparison is done between the latching result and the lighting condition to d
 <!-- figure:leds -->
 <figure class="tsal-fig" id="fig-leds">
   <a href="/lab/tsal/docs/article/blocks/leds-full.webp"><img src="../docs/article/blocks/leds.webp" alt="Diagnostic LEDs and the D-latch (DL1)" loading="lazy" /></a>
-  <figcaption>Diagnostic LEDs and the D-latch (DL1) · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">Open full size ▶</a></figcaption>
+  <figcaption>Diagnostic LEDs and the D-latch (DL1) · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=leds">Open in the lab ▶</a></figcaption>
 </figure>
 
 I will sum up each LED indicator with its respective lighting condition:
@@ -238,6 +238,23 @@ The first version of this post described the V2.0 as I first drew it. Three thin
 1.  **A pull-up was missing on the DC-link detection.** The two comparators that check the DC-link signal have open collector outputs, and I forgot the pull-up resistor. R39 (10k) is now there. Without it the output just floats when the comparators release it.
 2.  **Red light threshold.** The DC-link signal is now compared to **2.5 V** instead of 0.75 V before it enables the flashing (R41 and R42, a 12k / 12k divider on the 5 V).
 3.  **Op-amp pinout.** During a library cleanup, the single op-amp (U2, SC-70-5) ended up with its supply and output pins swapped on the PCB. A set of Gerbers was generated with this mistake in June 2024. **If you have an older copy of these files, check pin 2 (GND), pin 4 (output) and pin 5 (+5 V) of U2 before ordering anything.**
+
+## Simulate the card
+
+The card now has its own lab: **[open the TSAL lab](/lab/tsal/lab/sim/?lang=en)**. You can open or close every relay, send the intentional states like the VCU would, cut or short any wire, and watch the green and red lights react. Every schematic figure above also has a link that opens the lab on its block.
+
+The lab is made of two parts:
+
+-   The logic (the gates, the SCS windows, the D-latch, the global behavior of the TSAL) is written in JavaScript and runs in real time. It follows the schematic gate by gate, and the two truth tables above are part of its tests.
+-   The analog parts (the fault delay, the latch init at power-up, the discharge by Q3 and Q4 at power-off, and the 555 of the red light) run in ngspice, directly in your browser. The models are the ones of my [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), written from the datasheets.
+
+Of course, simulating the card a long time after its production showed me a few things. I keep them here, like the V2.0 mistakes above:
+
+1.  **A fault already present at power-up is not latched** (with the trimmer around 300 ms). The init forces C21 to charge while PRE is low, but PRE goes back high after 0.45 s, when C21 is only at about 2 V. If Int\_log is already low at this moment, C21 never reaches the trimmer voltage, Int\_del never goes high, and the D-latch never sees the falling edge it needs. It only works if the trimmer is set under about 2 V (a delay above about 0.77 s). Same story for a fault that appears before C21 first passes the trimmer voltage, about 1 s after power-up.
+2.  **The red light has almost no margin on the 555 RESET pin.** R39 (10k) and R15 (2k) put the RESET pin at 0.83 V each time the 555 discharges. The LM555 datasheet gives a reset threshold of 0.5 V typical, but up to 1 V: with an unlucky part, the red light never flashes.
+3.  **The SCS window is 0.64 V to 4.36 V, not 0.75 V to 4.25 V.** It is what the 12k / 82k dividers give. Nothing dangerous, but the values written above are the ones I aimed for, not the ones on the board.
+
+These are simulation results, I didn't measure them on a real card. If you build it, check these three points on the real thing!
 
 ## Card routing breakdown
 
