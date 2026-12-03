@@ -23,6 +23,18 @@
 	"items": [
 		{
 			"kind": "experiment",
+			"id": "lab",
+			"path": "lab/sim/",
+			"title": { "en": "The TSAL lab: simulate the whole card", "fr": "Le labo TSAL : simuler toute la carte", "ja": "TSALラボ：基板全体をシミュレーション" },
+			"summary": {
+				"en": "Switch the relays, send intentional states, cut or short any wire and watch the lights. Logic in real time, analog blocks in ngspice in your browser, plus the 3D board and the schematic.",
+				"fr": "Basculez les relais, envoyez les états intentionnels, coupez ou court-circuitez n'importe quel fil et regardez les lumières. Logique en temps réel, blocs analogiques dans ngspice dans votre navigateur, plus la carte en 3D et le schéma.",
+				"ja": "リレーを切り替え、意図状態を送り、どの配線でも断線・短絡させてランプの反応を見られます。ロジックはリアルタイム、アナログ部分はブラウザ内のngspice。3D基板と回路図付き。"
+			},
+			"thumb": "docs/article/lab.webp"
+		},
+		{
+			"kind": "experiment",
 			"id": "truth-tables",
 			"path": "lab/truth-tables/",
 			"display": "embed",
@@ -35,5 +47,5 @@
 		},
 		{ "kind": "repo", "url": "https://github.com/Eymeric65/tsal" }
 	],
-	"publish": ["docs/article/", "docs/TSAL-topdown.jpg", "lab/common/", "lab/truth-tables/"]
+	"publish": ["docs/article/", "docs/TSAL-topdown.jpg", "docs/schematic.svg", "lab/common/", "lab/blocks.json", "lab/truth-tables/", "lab/sim/"]
 }

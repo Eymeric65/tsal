@@ -92,7 +92,7 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:power -->
 <figure class="tsal-fig" id="fig-power">
   <a href="/lab/tsal/docs/article/blocks/power-full.webp"><img src="../docs/article/blocks/power.webp" alt="電源：12V入力、ロジック用5V" loading="lazy" /></a>
-  <figcaption>電源：12V入力、ロジック用5V · <a href="/lab/tsal/docs/article/blocks/power-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>電源：12V入力、ロジック用5V · <a href="/lab/tsal/docs/article/blocks/power-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=power">ラボで開く ▶</a></figcaption>
 </figure>
 
 基板は低電圧系の12Vで動きます。小さなDC/DCコンバーター（TSR 2-2450）で、ロジック全体の5Vを作っています。
@@ -102,7 +102,7 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:relay-inputs -->
 <figure class="tsal-fig" id="fig-relay-inputs">
   <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp"><img src="../docs/article/blocks/relay-inputs.webp" alt="リレー入力（非SCS）とLED" loading="lazy" /></a>
-  <figcaption>リレー入力（非SCS）とLED · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>リレー入力（非SCS）とLED · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=relay-inputs">ラボで開く ▶</a></figcaption>
 </figure>
 
 このシステムは、各補助リレー接点の状態を検出します。抵抗を通して接点の片方の端子に5Vを送り、それがプルダウンされていればリレーは閉じています。5Vはリレーが開、0Vはリレーが閉という意味です。リレーが閉じたときにLEDが点灯するようにしています。
@@ -112,13 +112,13 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:intentional-input -->
 <figure class="tsal-fig" id="fig-intentional-input">
   <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp"><img src="../docs/article/blocks/intentional-input.webp" alt="VCUからの意図状態入力、DCリンクのコネクタ、プルダウン" loading="lazy" /></a>
-  <figcaption>VCUからの意図状態入力、DCリンクのコネクタ、プルダウン · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>VCUからの意図状態入力、DCリンクのコネクタ、プルダウン · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=intentional-input">ラボで開く ▶</a></figcaption>
 </figure>
 
 <!-- figure:input-buffer -->
 <figure class="tsal-fig" id="fig-input-buffer">
   <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp"><img src="../docs/article/blocks/input-buffer.webp" alt="入力バッファ" loading="lazy" /></a>
-  <figcaption>入力バッファ · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>入力バッファ · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=input-buffer">ラボで開く ▶</a></figcaption>
 </figure>
 
 ルールでは、基板のほかのすべての入力がSCSルールに適合している必要があります。この[SCS信号の実装](/ja/chauquest/fs-scs-how-to-detect-open-circuit-in-analog-signal/)は別の記事ですでに詳しく説明しているので、ここでの説明は手短にします。
@@ -130,7 +130,7 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:scs-compliance -->
 <figure class="tsal-fig" id="fig-scs-compliance">
   <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp"><img src="../docs/article/blocks/scs-compliance.webp" alt="SCSウィンドウ（0.75V〜4.25V）とDCリンク検出。V2.0のR39、R41、R42を含む" loading="lazy" /></a>
-  <figcaption>SCSウィンドウ（0.75V〜4.25V）とDCリンク検出。V2.0のR39、R41、R42を含む · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>SCSウィンドウ（0.75V〜4.25V）とDCリンク検出。V2.0のR39、R41、R42を含む · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=scs-compliance">ラボで開く ▶</a></figcaption>
 </figure>
 
 赤のランプ用にDCリンクの信号を読むのもこのブロックで、V2.0でいちばん変わったのもここです（下の「V2.0で変わったこと」を参照）。
@@ -140,7 +140,7 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:red-light -->
 <figure class="tsal-fig" id="fig-red-light">
   <a href="/lab/tsal/docs/article/blocks/red-light-full.webp"><img src="../docs/article/blocks/red-light.webp" alt="赤のランプ：NE555による点滅とNMOSドライバ" loading="lazy" /></a>
-  <figcaption>赤のランプ：NE555による点滅とNMOSドライバ · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>赤のランプ：NE555による点滅とNMOSドライバ · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=red-light">ラボで開く ▶</a></figcaption>
 </figure>
 
 赤のランプの点灯機構は、緑のランプの機構から完全に分離されている必要があります。この回路はタイミングにNE555を使っています。NMOSをオンにして、赤のランプを直接駆動します。
@@ -154,7 +154,7 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:logic -->
 <figure class="tsal-fig" id="fig-logic">
   <a href="/lab/tsal/docs/article/blocks/logic-full.webp"><img src="../docs/article/blocks/logic.webp" alt="点灯条件と故障検出のロジック" loading="lazy" /></a>
-  <figcaption>点灯条件と故障検出のロジック · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>点灯条件と故障検出のロジック · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=logic">ラボで開く ▶</a></figcaption>
 </figure>
 
 緑のランプの条件は、4つの入力のANDだけです。条件が成立したときにLEDが点灯するようにしています。
@@ -173,13 +173,13 @@ TSALは車両の安全を保証するものです。その意味で、どんな�
 <!-- figure:latch-init -->
 <figure class="tsal-fig" id="fig-latch-init">
   <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp"><img src="../docs/article/blocks/latch-init.webp" alt="Dラッチの初期化機構" loading="lazy" /></a>
-  <figcaption>Dラッチの初期化機構 · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>Dラッチの初期化機構 · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=latch-init">ラボで開く ▶</a></figcaption>
 </figure>
 
 <!-- figure:latch -->
 <figure class="tsal-fig" id="fig-latch">
   <a href="/lab/tsal/docs/article/blocks/latch-full.webp"><img src="../docs/article/blocks/latch.webp" alt="初期化時の放電（Q3、Q4）" loading="lazy" /></a>
-  <figcaption>初期化時の放電（Q3、Q4） · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>初期化時の放電（Q3、Q4） · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=latch">ラボで開く ▶</a></figcaption>
 </figure>
 
 ラッチとDラッチの初期化機構は、LV電源を入れ直すことでしかラッチをリセットできないように設計しています。システムは標準的な車載用Dラッチ（SN74HCS72-Q1）をベースにしています。
@@ -198,7 +198,7 @@ Formula Studentのルールでは、故障からその検出までの間に遅�
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
   <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="故障の遅延（約300ms、トリマで調整）" loading="lazy" /></a>
-  <figcaption>故障の遅延（約300ms、トリマで調整） · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>故障の遅延（約300ms、トリマで調整） · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=delay">ラボで開く ▶</a></figcaption>
 </figure>
 
 このシステムは「Int log」を、可変抵抗で選べる値（約300ms）だけ遅らせます。INTがLowのときにLEDが点灯するようにしています（システムが作動した状態）。
@@ -208,7 +208,7 @@ Formula Studentのルールでは、故障からその検出までの間に遅�
 <!-- figure:green-driver -->
 <figure class="tsal-fig" id="fig-green-driver">
   <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp"><img src="../docs/article/blocks/green-driver.webp" alt="緑のランプのドライバ（プッシュプル）" loading="lazy" /></a>
-  <figcaption>緑のランプのドライバ（プッシュプル） · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>緑のランプのドライバ（プッシュプル） · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=green-driver">ラボで開く ▶</a></figcaption>
 </figure>
 
 ラッチの結果と点灯条件を比較して、MOSFETを駆動します。
@@ -218,7 +218,7 @@ Formula Studentのルールでは、故障からその検出までの間に遅�
 <!-- figure:leds -->
 <figure class="tsal-fig" id="fig-leds">
   <a href="/lab/tsal/docs/article/blocks/leds-full.webp"><img src="../docs/article/blocks/leds.webp" alt="診断用LEDとDラッチ（DL1）" loading="lazy" /></a>
-  <figcaption>診断用LEDとDラッチ（DL1） · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">原寸で開く ▶</a></figcaption>
+  <figcaption>診断用LEDとDラッチ（DL1） · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=leds">ラボで開く ▶</a></figcaption>
 </figure>
 
 各LEDインジケーターと、それぞれの点灯条件をまとめます：
@@ -238,6 +238,22 @@ Formula Studentのルールでは、故障からその検出までの間に遅�
 1.  **DCリンク検出のプルアップ抵抗が抜けていました。** DCリンクの信号をチェックする2つのコンパレータはオープンコレクタ出力なのに、プルアップ抵抗を忘れていました。今はR39（10k）があります。これがないと、コンパレータが出力を離したときに出力がフローティングになります。
 2.  **赤のランプのしきい値。** 点滅を有効にする前に、DCリンクの信号を0.75Vではなく**2.5V**と比較するようにしました（R41とR42、5Vから12k / 12kの分圧）。
 3.  **オペアンプのピン配置。** ライブラリを整理していたときに、単体のオペアンプ（U2、SC-70-5）の電源ピンと出力ピンがPCB上で入れ替わってしまいました。このミスを含んだガーバーが2024年6月に一度生成されています。**古いファイルを持っている場合は、注文する前にU2のピン2（GND）、ピン4（出力）、ピン5（+5V）を必ず確認してください。**
+
+## 基板をシミュレーションする
+
+この基板には専用のラボができました：**[TSALラボを開く](/lab/tsal/lab/sim/?lang=ja)**。基板は上のTSACの回路図をもとに描いた車両の中にあります：VCUのようにAIRとプリチャージを閉じるとDC-linkが充電され、緑ランプと赤ランプが反応します。ツアーで通常の起動と停止、そして故障（リレーの固着や溶着、センサの不感、ケーブルの断線、起動時の故障）を順に見られ、自分で壊してみることもできます。上の回路図の各図にも、そのブロックでラボを開くリンクがあります。
+
+ラボは2つの部分でできています：
+
+-   ロジック（ゲート、SCSのウィンドウ、Dフリップフロップ、TSAL全体の動作）はJavaScriptで書かれていて、リアルタイムに動きます。回路図をゲートごとにたどっていて、上の2つの真理値表はそのテストの一部です。
+-   アナログ部分（故障遅延、起動時のラッチ初期化、電源断時のQ3とQ4による放電、赤ランプの555）は、ブラウザの中でngspiceで動きます。モデルは、データシートから書き起こした私の[kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib)のものです。
+
+シミュレーションで、知っておくとよい値も2つ分かりました：
+
+1.  **赤ランプは555のRESETピンにほとんど余裕がありません。** R39（10k）とR15（2k）によって、555が放電するたびにRESETピンは0.83 Vになります。LM555のデータシートではリセットしきい値は標準0.5 Vですが、最大1 Vです。運の悪い部品だと、赤ランプは一度も点滅しません。
+2.  **SCSのウィンドウは0.75 V〜4.25 Vではなく、0.64 V〜4.36 Vです。** 12k / 82kの分圧で決まる値です。危険ではありませんが、上に書いた値は狙った値で、基板上の値ではありません。
+
+これらはシミュレーションの結果で、実際の基板では測っていません。作る場合は、この2点を実物で確認してください！
 
 ## 基板の配線
 

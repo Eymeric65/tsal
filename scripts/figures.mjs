@@ -42,7 +42,8 @@ function kicadCli(args) {
 const tmp = mkdtempSync(join(ROOT, '.figures-'));
 try {
 	kicadCli(['sch', 'export', 'svg', '--exclude-drawing-sheet', '--no-background-color', '-o', tmp, SCH]);
-	const sheet = await readFile(join(tmp, 'TSAL.svg'), 'utf8');
+	// Without the export date KiCad puts in <title>, a second run changes nothing.
+	const sheet = (await readFile(join(tmp, 'TSAL.svg'), 'utf8')).replace(/(<title>SVG Image created as TSAL.svg) date [^<]*<\/title>/, '$1</title>');
 	kicadCli(['pcb', 'export', 'svg', '--layers', 'F.Cu,B.Cu,Edge.Cuts,F.Silkscreen', '--mode-single', '--fit-page-to-board', '--exclude-drawing-sheet', '-o', join(tmp, 'pcb.svg'), PCB]);
 	const pcb = await readFile(join(tmp, 'pcb.svg'), 'utf8');
 
@@ -91,13 +92,15 @@ for (const locale of ['en', 'fr', 'ja']) {
 		if (!b) throw new Error(`${locale}.md: unknown figure "${id}"`);
 		const caption = b.caption?.[locale] ?? b.caption?.en ?? '';
 		const inLab = lab && b.lab !== false && id !== 'pcb';
-		// Absolute site paths: pull-sources rewrites <img src> but not <a href>.
-		const href = inLab ? `${lab}#block=${id}` : `/lab/tsal/docs/article/blocks/${id}${id === 'pcb' ? '' : '-full'}.webp`;
-		const label = inLab ? OPEN[locale] : ZOOM[locale];
+		// Absolute site paths: pull-sources rewrites <img src> but not <a href>. The image links to
+		// its full size (the site opens it in a pop-up); the lab link, when there is a lab, comes after.
+		const full = `/lab/tsal/docs/article/blocks/${id}${id === 'pcb' ? '' : '-full'}.webp`;
+		const links = [`<a href="${full}">${ZOOM[locale]} ▶</a>`];
+		if (inLab) links.push(`<a href="${lab}?lang=${locale}#block=${id}">${OPEN[locale]} ▶</a>`);
 		return `<!-- figure:${id} -->
 <figure class="tsal-fig" id="fig-${id}">
-  <a href="${href}"><img src="../docs/article/blocks/${id}.webp" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy" /></a>
-  <figcaption>${caption} · <a href="${href}">${label} ▶</a></figcaption>
+  <a href="${full}"><img src="../docs/article/blocks/${id}.webp" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy" /></a>
+  <figcaption>${caption} · ${links.join(' · ')}</figcaption>
 </figure>`;
 	});
 	await writeFile(file, md);

@@ -1,0 +1,230 @@
+<!doctype html>
+<html data-cq-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSAL lab</title>
+<link rel="icon" href="https://eymeric.me/favicon.svg" type="image/svg+xml">
+<!-- My brand comes from eymeric.me (not kept in this public repo); without it the page stays plain dark. -->
+<link rel="stylesheet" href="https://eymeric.me/kit/v1/brand.css">
+<script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
+<link rel="stylesheet" href="../common/theme.css">
+<script type="importmap">
+	{ "imports": {
+		"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+		"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+	} }
+</script>
+<style>
+	:root { --lamp-green: #3fd47a; --lamp-red: var(--vermilion); --led: #ff5a3c; }
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font-body); }
+	.head { padding: 1rem 1rem 0; max-width: 80rem; margin: 0 auto; }
+	.head h1 { font: 600 1.5rem/1.2 var(--font-display); margin: 0.2rem 0 0.4rem; }
+	.head p { margin: 0; color: var(--muted); max-width: 62rem; }
+	.layout { max-width: 104rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+	.work, .stack { display: grid; gap: 1rem; min-width: 0; }
+	.work { gap: 0; }
+	.work > [role=tabpanel], .viewer > [role=tabpanel] { border-top-left-radius: 0; }
+	.viewer { position: sticky; top: 0.5rem; height: calc(100dvh - 1rem); display: flex; flex-direction: column; min-width: 0; }
+	.viewer > .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+	.viewer .viewport, .viewer #three { flex: 1; height: auto; min-height: 0; }
+	@media (max-width: 60rem) {
+		.layout { grid-template-columns: 1fr; }
+		.viewer { position: static; height: 75vh; order: -1; }
+	}
+	[hidden] { display: none !important; }
+	.viewer .blockbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.3rem; flex: none; }
+	.viewer .blockbar button { white-space: nowrap; }
+	.viewer .help { flex: none; }
+	.signals { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.8rem; margin: 0.4rem 0 0; font-size: 0.82rem; }
+	.signals dt button { all: unset; cursor: pointer; font: 500 0.78rem/1.3 var(--font-mono); color: var(--accent-other); border-bottom: 1px dotted currentColor; }
+	.signals dt button:hover, .signals dt button:focus-visible { color: var(--text); }
+	.signals dd { margin: 0; color: var(--muted); }
+	.sigbox { margin-top: 0.5rem; }
+	.schelp { margin-top: 0.5rem; }
+	.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-media); padding: 0.9rem 1rem; }
+	h2 { font: 600 1.05rem/1.3 var(--font-display); margin: 0 0 0.6rem; }
+	h3 { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 1rem 0 0.35rem; }
+	.help { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.4rem; }
+	.row { display: grid; grid-template-columns: 5.4rem auto 1fr; gap: 0.4rem; align-items: center; margin: 0.25rem 0; }
+	.row .name { font: 0.8rem/1.2 var(--font-mono); }
+	.row .volts { font: 0.72rem/1 var(--font-mono); color: var(--muted); text-align: right; white-space: nowrap; }
+	.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+	.seg button { all: unset; cursor: pointer; white-space: nowrap; padding: 0.22rem 0.5rem; font: 0.78rem/1.2 var(--font-mono); color: var(--text); }
+	.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+	.seg button:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent-other); outline-offset: -2px; }
+	select { max-width: 7.5rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: 0.75rem/1.2 var(--font-mono); padding: 0.15rem 0.25rem; }
+	select.bad { border-color: var(--vermilion); color: var(--vermilion); }
+	.wirebox { display: flex; gap: 0.35rem; align-items: center; justify-content: end; }
+	input[type="range"] { width: 100%; accent-color: var(--accent); }
+	.btn { all: unset; cursor: pointer; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.3rem 0.7rem; font: 0.8rem/1.2 var(--font-mono); }
+	.btn:hover { border-color: var(--accent); }
+	.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+	.btn[disabled] { opacity: 0.5; cursor: progress; }
+	.lamps { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 0.6rem; }
+	.lamp { display: grid; justify-items: center; gap: 0.25rem; font: 0.75rem/1 var(--font-mono); color: var(--muted); }
+	.lamp i { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--neutral-800); border: 2px solid var(--border); transition: background 60ms, box-shadow 60ms; }
+	.lamp.green.on i { background: var(--lamp-green); box-shadow: 0 0 1.6rem var(--lamp-green); }
+	.lamp.red.on i { background: var(--lamp-red); box-shadow: 0 0 1.6rem var(--lamp-red); }
+	.why { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
+	.why li { margin: 0.15rem 0; }
+	.why li.bad { color: var(--vermilion); }
+	.leds { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.3rem 0.8rem; }
+	.led { display: flex; gap: 0.45rem; align-items: center; font: 0.75rem/1.2 var(--font-mono); }
+	.led i { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--neutral-800); }
+	.led b { font-weight: 400; color: var(--muted); }
+	canvas.scope { width: 100%; height: 17rem; display: block; }
+	.events { font: 0.72rem/1.4 var(--font-mono); color: var(--muted); max-height: 6.5rem; overflow: auto; margin: 0; padding: 0; list-style: none; }
+	.split { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center; }
+	.tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+	.tabs button { all: unset; cursor: pointer; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-media) var(--radius-media) 0 0; font: 500 0.8rem/1.2 var(--font-mono); color: var(--muted); }
+	.tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); }
+	.scenarios { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+	.params { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: end; margin-bottom: 0.6rem; }
+	.params label { display: grid; gap: 0.2rem; font: 0.72rem/1.2 var(--font-mono); color: var(--muted); }
+	.params input[type="number"] { width: 6rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.2rem 0.3rem; font: 0.8rem var(--font-mono); }
+	canvas.spice { width: 100%; height: 24rem; display: block; margin-top: 0.4rem; }
+	.measure { font: 0.8rem/1.5 var(--font-mono); margin: 0.4rem 0 0; }
+	.status { font: 0.75rem var(--font-mono); color: var(--muted); }
+	.viewport { position: relative; height: min(70vh, 40rem); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--neutral-50, #eee); touch-action: none; cursor: grab; }
+	.viewport.dragging { cursor: grabbing; }
+	.viewport img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; will-change: transform; }
+	.viewport .mark { position: absolute; border: 2px solid var(--vermilion); border-radius: 4px; pointer-events: none; transform-origin: 0 0; }
+	#three { height: min(70vh, 40rem); border: 1px solid var(--border); border-radius: var(--radius); display: grid; place-items: center; background: var(--bg); }
+	#three canvas { display: block; width: 100%; height: 100%; }
+	.blockbar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+	.blockbar button { all: unset; cursor: pointer; font: 0.72rem/1.2 var(--font-mono); padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
+	.blockbar button[aria-pressed="true"] { border-color: var(--accent-other); color: var(--accent-other); }
+	#car details .row { grid-template-columns: 1fr auto; }
+	#car h3 { margin: 0.7rem 0 0.2rem; font-size: 0.85rem; }
+	.story { margin: 0.4rem 0 0; padding-left: 1.3rem; font-size: 0.88rem; }
+	.story li { margin: 0.25rem 0; color: var(--muted); }
+	.story li.now { color: var(--text); }
+	.story li.now::marker { color: var(--accent-other); }
+	details { margin-top: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+	summary { cursor: pointer; font: 500 0.78rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+	.carsvg { width: 100%; height: auto; display: block; margin-top: 0.3rem; font-family: var(--font-mono); }
+	.carsvg .box { fill: none; stroke: var(--border); }
+	.carsvg .dashed { stroke-dasharray: 5 4; }
+	.carsvg .battery { fill: var(--neutral-800); stroke: var(--muted); }
+	.carsvg .part { fill: var(--surface); stroke: var(--muted); }
+	.carsvg .connector { fill: var(--neutral-800); stroke: var(--muted); }
+	.carsvg .off .connector { fill: none; stroke-dasharray: 3 3; }
+	.carsvg .wire, .carsvg .blade { stroke-width: 3; stroke-linecap: round; }
+	.carsvg .dead .wire { stroke: var(--neutral-800); }
+	.carsvg .warm .wire { stroke: color-mix(in oklab, var(--vermilion) 45%, var(--neutral-800)); }
+	.carsvg .live .wire { stroke: var(--vermilion); }
+	.carsvg .blade { stroke: var(--text); }
+	.carsvg .plate { stroke: var(--text); stroke-width: 3; }
+	.carsvg .dot { fill: var(--text); }
+	.carsvg text { fill: var(--text); font-size: 11px; }
+	.carsvg .small { font-size: 12px; }
+	.carsvg .tiny { font-size: 9.5px; fill: var(--muted); }
+	.carsvg .value { font-size: 14px; font-weight: 600; }
+	.carsvg .fault { font-size: 10px; fill: var(--vermilion); font-weight: 600; }
+	.carsvg .clickable { cursor: pointer; }
+	.carsvg .clickable:focus-visible { outline: 2px solid var(--accent-other); }
+	.carsvg .relaybtn rect { fill: var(--neutral-800); stroke: var(--border); }
+	.carsvg .relaybtn.on rect { fill: var(--accent); }
+	.carsvg .relaybtn.on text { fill: var(--on-accent); }
+	.carsvg .btnlabel { font-size: 11px; }
+	.carsvg .relaybtn:hover rect { stroke: var(--accent); }
+</style>
+
+<header class="head">
+	<p class="eyebrow">TSAL V2.0</p>
+	<h1 data-t="title"></h1>
+	<p data-t="intro"></p>
+</header>
+
+<div class="layout">
+<div class="work">
+	<nav class="tabs" role="tablist">
+		<button role="tab" data-group="mode" data-tab="car" data-t="modeCar"></button>
+		<button role="tab" data-group="mode" data-tab="spice" data-t="tabSpice"></button>
+	</nav>
+
+	<div role="tabpanel" data-group="mode" id="mode-car" class="stack">
+		<section class="panel tour" id="tour">
+			<div class="split"><h2 data-t="tourTitle"></h2><button class="btn" id="tourStop" data-t="tourStop" hidden></button></div>
+			<p class="help" data-t="tourIntro"></p>
+			<div class="scenarios" id="tourList"></div>
+			<ol class="story" id="story"></ol>
+		</section>
+
+		<section class="panel" id="car">
+			<h2 data-t="car"></h2>
+			<div class="split"><span><span class="help" data-t="lv"></span> <span class="seg" id="power"></span></span><button class="btn" id="cycle" data-t="cycle"></button></div>
+			<p class="help" data-t="carHelp"></p>
+			<div id="carsvg"></div>
+			<details>
+				<summary data-t="faults"></summary>
+				<h3 data-t="fRelays"></h3>
+				<div id="relayFaults"></div>
+				<h3 data-t="fSensors"></h3>
+				<div id="sensorFaults"></div>
+				<h3 data-t="cables"></h3>
+				<p class="help" data-t="cablesHelp"></p>
+				<div id="cables"></div>
+			</details>
+			<details>
+				<summary data-t="board"></summary>
+				<label class="help"><span data-t="wiper"></span> · <span id="wiperHelp"></span><input type="range" id="wiper" min="0.5" max="4.5" step="0.05"></label>
+				<label class="help"><span data-t="vreset"></span> · <span id="vresetHelp"></span><input type="range" id="vreset" min="0.4" max="1" step="0.01"></label>
+				<div class="split"><span class="help" data-t="speed"></span><span class="seg" id="speed"></span></div>
+			</details>
+		</section>
+
+		<section class="panel" id="tsal">
+			<h2 data-t="tsal"></h2>
+			<div class="lamps">
+				<div class="lamp green" id="lampGreen"><i></i><span data-t="green"></span></div>
+				<div class="lamp red" id="lampRed"><i></i><span data-t="red"></span></div>
+				<ul class="why" id="why"></ul>
+			</div>
+			<h3 data-t="leds"></h3>
+			<div class="leds" id="leds"></div>
+			<h3 data-t="scope"></h3>
+			<canvas class="scope" id="scope"></canvas>
+			<details class="sigbox" open>
+				<summary data-t="signals"></summary>
+				<dl class="signals" id="scopeSignals"></dl>
+			</details>
+			<h3 data-t="events"></h3>
+			<ul class="events" id="events"></ul>
+		</section>
+	</div>
+
+	<section class="panel" role="tabpanel" data-group="mode" id="mode-spice" hidden>
+		<p class="help" data-t="spIntro"></p>
+		<div class="scenarios" id="scenarios"></div>
+		<p class="help schelp" id="scHelp"></p>
+		<div class="params" id="params"></div>
+		<div class="split"><span class="status" id="spStatus"></span><button class="btn primary" id="spRun" data-t="run"></button></div>
+		<canvas class="spice" id="spPlot"></canvas>
+		<p class="measure" id="spMeasure"></p>
+		<details class="sigbox" open>
+			<summary data-t="signals"></summary>
+			<dl class="signals" id="spSignals"></dl>
+		</details>
+	</section>
+</div>
+
+<aside class="viewer">
+	<nav class="tabs" role="tablist">
+		<button role="tab" data-group="view" data-tab="sch" data-t="tabSch"></button>
+		<button role="tab" data-group="view" data-tab="3d" data-t="tab3d"></button>
+	</nav>
+	<section class="panel" role="tabpanel" data-group="view" id="view-sch">
+		<p class="help" data-t="schHint"></p>
+		<div class="blockbar" id="blockbar"></div>
+		<div class="viewport" id="sch"></div>
+	</section>
+	<section class="panel" role="tabpanel" data-group="view" id="view-3d" hidden>
+		<p class="help" data-t="hint3d"></p>
+		<div id="three"><button class="btn primary" id="load3d" data-t="load3d"></button></div>
+	</section>
+</aside>
+</div>
+
+<script type="module" src="app.js"></script>

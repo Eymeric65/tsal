@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "figures": "node scripts/figures.mjs"
+    "figures": "node scripts/figures.mjs",
+    "test": "node tests/lab.test.mjs",
+    "board": "node scripts/board.mjs"
   },
   "devDependencies": {
+    "eecircuit-engine": "^1.9.0",
     "sharp": "^0.34.0"
   }
 }

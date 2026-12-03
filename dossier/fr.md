@@ -92,7 +92,7 @@ On va maintenant passer sur chaque sous-système et expliquer son comportement. 
 <!-- figure:power -->
 <figure class="tsal-fig" id="fig-power">
   <a href="/lab/tsal/docs/article/blocks/power-full.webp"><img src="../docs/article/blocks/power.webp" alt="Alimentation : 12 V en entrée, 5 V pour la logique" loading="lazy" /></a>
-  <figcaption>Alimentation : 12 V en entrée, 5 V pour la logique · <a href="/lab/tsal/docs/article/blocks/power-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Alimentation : 12 V en entrée, 5 V pour la logique · <a href="/lab/tsal/docs/article/blocks/power-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=power">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 La carte est alimentée par le 12 V du système basse tension. Un petit convertisseur DC/DC (TSR 2-2450) donne le 5 V pour toute la logique.
@@ -102,7 +102,7 @@ La carte est alimentée par le 12 V du système basse tension. Un petit converti
 <!-- figure:relay-inputs -->
 <figure class="tsal-fig" id="fig-relay-inputs">
   <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp"><img src="../docs/article/blocks/relay-inputs.webp" alt="Entrées des relais (non SCS) et leurs LED" loading="lazy" /></a>
-  <figcaption>Entrées des relais (non SCS) et leurs LED · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Entrées des relais (non SCS) et leurs LED · <a href="/lab/tsal/docs/article/blocks/relay-inputs-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=relay-inputs">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Ce système détecte l'état de chaque contact de relais secondaire. On envoie 5 V sur une des bornes du contact à travers une résistance, et s'il est tiré vers le bas, ça veut dire que le relais est fermé. 5 V veut dire relais ouvert et 0 V relais fermé. Une LED est câblée de façon à s'allumer quand le relais est fermé.
@@ -112,13 +112,13 @@ Ce système détecte l'état de chaque contact de relais secondaire. On envoie 5
 <!-- figure:intentional-input -->
 <figure class="tsal-fig" id="fig-intentional-input">
   <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp"><img src="../docs/article/blocks/intentional-input.webp" alt="Entrées intentionnelles du VCU, connecteur du DC-link et pull-downs" loading="lazy" /></a>
-  <figcaption>Entrées intentionnelles du VCU, connecteur du DC-link et pull-downs · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Entrées intentionnelles du VCU, connecteur du DC-link et pull-downs · <a href="/lab/tsal/docs/article/blocks/intentional-input-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=intentional-input">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 <!-- figure:input-buffer -->
 <figure class="tsal-fig" id="fig-input-buffer">
   <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp"><img src="../docs/article/blocks/input-buffer.webp" alt="Buffers d'entrée" loading="lazy" /></a>
-  <figcaption>Buffers d'entrée · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Buffers d'entrée · <a href="/lab/tsal/docs/article/blocks/input-buffer-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=input-buffer">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Le règlement dit que toutes les autres entrées de la carte doivent être conformes à la règle SCS. L'explication de cette partie sera assez rapide, parce que cette [mise en place d'un signal SCS](/fr/chauquest/fs-scs-how-to-detect-open-circuit-in-analog-signal/) a déjà été détaillée dans un autre article.
@@ -130,7 +130,7 @@ Le règlement dit que toutes les autres entrées de la carte doivent être confo
 <!-- figure:scs-compliance -->
 <figure class="tsal-fig" id="fig-scs-compliance">
   <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp"><img src="../docs/article/blocks/scs-compliance.webp" alt="Fenêtre SCS (0,75 V à 4,25 V) et détection du DC-link, avec R39, R41 et R42 de la V2.0" loading="lazy" /></a>
-  <figcaption>Fenêtre SCS (0,75 V à 4,25 V) et détection du DC-link, avec R39, R41 et R42 de la V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Fenêtre SCS (0,75 V à 4,25 V) et détection du DC-link, avec R39, R41 et R42 de la V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=scs-compliance">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 C'est aussi dans ce bloc qu'on lit le signal du DC-link pour la lumière rouge, et c'est là que la V2.0 a le plus changé (voir *Ce qui a changé dans la V2.0* plus bas).
@@ -140,7 +140,7 @@ C'est aussi dans ce bloc qu'on lit le signal du DC-link pour la lumière rouge, 
 <!-- figure:red-light -->
 <figure class="tsal-fig" id="fig-red-light">
   <a href="/lab/tsal/docs/article/blocks/red-light-full.webp"><img src="../docs/article/blocks/red-light.webp" alt="Lumière rouge : clignotement par NE555 et driver NMOS" loading="lazy" /></a>
-  <figcaption>Lumière rouge : clignotement par NE555 et driver NMOS · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Lumière rouge : clignotement par NE555 et driver NMOS · <a href="/lab/tsal/docs/article/blocks/red-light-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=red-light">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Le mécanisme d'allumage de la lumière rouge doit être totalement séparé de celui de la lumière verte. Ce montage repose sur un NE555 pour la temporisation. On commande un NMOS qui alimente directement la lumière rouge.
@@ -154,7 +154,7 @@ Le règlement dit que la lumière verte doit avoir un mécanisme de verrouillage
 <!-- figure:logic -->
 <figure class="tsal-fig" id="fig-logic">
   <a href="/lab/tsal/docs/article/blocks/logic-full.webp"><img src="../docs/article/blocks/logic.webp" alt="Logique de condition d'allumage et de détection de défaut" loading="lazy" /></a>
-  <figcaption>Logique de condition d'allumage et de détection de défaut · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Logique de condition d'allumage et de détection de défaut · <a href="/lab/tsal/docs/article/blocks/logic-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=logic">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 La condition de la lumière verte est simplement un AND entre les 4 entrées. Une LED est câblée de façon à s'allumer quand la condition est remplie.
@@ -173,13 +173,13 @@ Une LED est câblée de façon à s'allumer quand une erreur est détectée (sor
 <!-- figure:latch-init -->
 <figure class="tsal-fig" id="fig-latch-init">
   <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp"><img src="../docs/article/blocks/latch-init.webp" alt="Mécanisme d'initialisation de la bascule D" loading="lazy" /></a>
-  <figcaption>Mécanisme d'initialisation de la bascule D · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Mécanisme d'initialisation de la bascule D · <a href="/lab/tsal/docs/article/blocks/latch-init-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=latch-init">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 <!-- figure:latch -->
 <figure class="tsal-fig" id="fig-latch">
   <a href="/lab/tsal/docs/article/blocks/latch-full.webp"><img src="../docs/article/blocks/latch.webp" alt="Décharge à l'initialisation (Q3, Q4)" loading="lazy" /></a>
-  <figcaption>Décharge à l'initialisation (Q3, Q4) · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Décharge à l'initialisation (Q3, Q4) · <a href="/lab/tsal/docs/article/blocks/latch-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=latch">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Le verrouillage et le mécanisme d'initialisation de la bascule D sont conçus de façon à ce que le verrouillage ne puisse être réinitialisé que par une coupure et remise sous tension du LV. Le système repose sur une bascule D standard de qualité automobile (SN74HCS72-Q1).
@@ -198,7 +198,7 @@ Le règlement de la Formula Student dit qu'on peut avoir un délai entre le déf
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
   <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Délai du défaut (environ 300 ms, réglé avec le trimmer)" loading="lazy" /></a>
-  <figcaption>Délai du défaut (environ 300 ms, réglé avec le trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Délai du défaut (environ 300 ms, réglé avec le trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=delay">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Ce système retarde « Int log » d'une valeur qu'on peut choisir avec la résistance variable (autour de 300 ms). Une LED est câblée de façon à s'allumer quand INT est à l'état bas (système déclenché).
@@ -208,7 +208,7 @@ Ce système retarde « Int log » d'une valeur qu'on peut choisir avec la résis
 <!-- figure:green-driver -->
 <figure class="tsal-fig" id="fig-green-driver">
   <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp"><img src="../docs/article/blocks/green-driver.webp" alt="Driver de la lumière verte (push-pull)" loading="lazy" /></a>
-  <figcaption>Driver de la lumière verte (push-pull) · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>Driver de la lumière verte (push-pull) · <a href="/lab/tsal/docs/article/blocks/green-driver-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=green-driver">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 On fait une comparaison entre le résultat du verrouillage et la condition d'allumage pour piloter un MOSFET.
@@ -218,7 +218,7 @@ On fait une comparaison entre le résultat du verrouillage et la condition d'all
 <!-- figure:leds -->
 <figure class="tsal-fig" id="fig-leds">
   <a href="/lab/tsal/docs/article/blocks/leds-full.webp"><img src="../docs/article/blocks/leds.webp" alt="LED de diagnostic et bascule D (DL1)" loading="lazy" /></a>
-  <figcaption>LED de diagnostic et bascule D (DL1) · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">Ouvrir en grand ▶</a></figcaption>
+  <figcaption>LED de diagnostic et bascule D (DL1) · <a href="/lab/tsal/docs/article/blocks/leds-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=leds">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
 Je récapitule chaque LED témoin avec sa condition d'allumage :
@@ -238,6 +238,22 @@ La première version de cet article décrivait la V2.0 telle que je l'avais dess
 1.  **Il manquait un pull-up sur la détection du DC-link.** Les deux comparateurs qui vérifient le signal du DC-link ont des sorties à collecteur ouvert, et j'avais oublié la résistance de pull-up. R39 (10k) est maintenant là. Sans elle, la sortie reste flottante quand les comparateurs la relâchent.
 2.  **Seuil de la lumière rouge.** Le signal du DC-link est maintenant comparé à **2,5 V** au lieu de 0,75 V avant d'autoriser le clignotement (R41 et R42, un pont diviseur 12k / 12k sur le 5 V).
 3.  **Brochage de l'ampli op.** Pendant un nettoyage de bibliothèque, l'ampli op simple (U2, SC-70-5) s'est retrouvé avec ses broches d'alimentation et de sortie inversées sur le PCB. Un jeu de Gerbers a été généré avec cette erreur en juin 2024. **Si vous avez une ancienne copie de ces fichiers, vérifiez la broche 2 (GND), la broche 4 (sortie) et la broche 5 (+5 V) de U2 avant de commander quoi que ce soit.**
+
+## Simuler la carte
+
+La carte a maintenant son propre labo : **[ouvrir le labo TSAL](/lab/tsal/lab/sim/?lang=fr)**. La carte est dans une voiture, dessinée d'après le schéma du TSAC au-dessus : vous fermez les AIR et la précharge comme le ferait le VCU, le DC-link se charge, et les lumières verte et rouge réagissent. Des scénarios montrent un démarrage et un arrêt normaux, puis les pannes (relais bloqué ou soudé, capteur aveugle, câble coupé, panne à l'allumage), et vous pouvez casser des choses vous-même. Chaque figure de schéma au-dessus a aussi un lien qui ouvre le labo sur son bloc.
+
+Le labo est fait de deux parties :
+
+-   La logique (les portes, les fenêtres SCS, la bascule D, le comportement global du TSAL) est écrite en JavaScript et tourne en temps réel. Elle suit le schéma porte par porte, et les deux tables de vérité au-dessus font partie de ses tests.
+-   Les parties analogiques (le délai de défaut, l'init du latch au démarrage, la décharge par Q3 et Q4 à la coupure, et le 555 de la lumière rouge) tournent dans ngspice, directement dans votre navigateur. Les modèles sont ceux de ma [kicad-sim-lib](https://github.com/Eymeric65/kicad-sim-lib), écrits à partir des datasheets.
+
+Simuler la carte m'a aussi donné deux valeurs bonnes à connaître :
+
+1.  **La lumière rouge n'a presque pas de marge sur la broche RESET du 555.** R39 (10k) et R15 (2k) mettent la broche RESET à 0,83 V à chaque décharge du 555. La datasheet du LM555 donne un seuil de reset de 0,5 V typique, mais jusqu'à 1 V : avec un composant pas de chance, la lumière rouge ne clignote jamais.
+2.  **La fenêtre SCS va de 0,64 V à 4,36 V, pas de 0,75 V à 4,25 V.** C'est ce que donnent les ponts 12k / 82k. Rien de dangereux, mais les valeurs écrites au-dessus sont celles que je visais, pas celles de la carte.
+
+Ce sont des résultats de simulation, je ne les ai pas mesurés sur une vraie carte. Si vous la fabriquez, vérifiez ces deux points sur la vraie !
 
 ## Détail du routage de la carte
 
