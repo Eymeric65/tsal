@@ -197,11 +197,11 @@ The Formula Student rules state that we can have a delay between the fault and i
 
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
-  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Fault delay (about 300 ms, set with the trimmer)" loading="lazy" /></a>
-  <figcaption>Fault delay (about 300 ms, set with the trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=delay">Open in the lab ▶</a></figcaption>
+  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Fault delay, set with the trimmer RV1" loading="lazy" /></a>
+  <figcaption>Fault delay, set with the trimmer RV1 · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=delay">Open in the lab ▶</a></figcaption>
 </figure>
 
-This system delays "Int log" by a value that we can choose with the variable resistor (around 300 ms). An LED is implemented in a way that it lights up when INT is low (system triggered).
+This system delays "Int log" by a value that we can choose with the variable resistor RV1: delay = 0.86 s × ln(5 V / wiper voltage). For a fault already present at power-up to be latched too, set it to 0.8 s or more (wiper at 2 V or less); at 300 ms (3.5 V) it is not. The note on the schematic says the same. An LED is implemented in a way that it lights up when INT is low (system triggered).
 
 #### Green light LED driver
 

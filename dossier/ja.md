@@ -197,11 +197,11 @@ Formula Studentのルールでは、故障からその検出までの間に遅�
 
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
-  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="故障の遅延（約300ms、トリマで調整）" loading="lazy" /></a>
-  <figcaption>故障の遅延（約300ms、トリマで調整） · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=delay">ラボで開く ▶</a></figcaption>
+  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="故障の遅延（トリマRV1で調整）" loading="lazy" /></a>
+  <figcaption>故障の遅延（トリマRV1で調整） · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">原寸で開く ▶</a> · <a href="/lab/tsal/lab/sim/?lang=ja#block=delay">ラボで開く ▶</a></figcaption>
 </figure>
 
-このシステムは「Int log」を、可変抵抗で選べる値（約300ms）だけ遅らせます。INTがLowのときにLEDが点灯するようにしています（システムが作動した状態）。
+このシステムは「Int log」を、可変抵抗RV1で選べる値だけ遅らせます：遅延 = 0.86 s × ln(5 V / ワイパー電圧)。起動時にすでにある故障もラッチさせるには、0.8 s以上（ワイパー2 V以下）に設定します。300 ms（3.5 V）ではラッチしません。回路図の注記にも同じことを書いています。INTがLowのときにLEDが点灯するようにしています（システムが作動した状態）。
 
 #### 緑のランプのLEDドライバー
 
