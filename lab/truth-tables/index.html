@@ -8,6 +8,15 @@
 <link rel="stylesheet" href="https://eymeric.me/kit/v1/brand.css">
 <script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
 <link rel="stylesheet" href="../common/theme.css">
+<script>
+	// ?table=relay|voltage shows one table. In a frame (the article), the page takes the site's
+	// light or dark theme and drops its own frame; opened alone, it is a lab page with the bar.
+	const q = new URLSearchParams(location.search);
+	let framed = false;
+	try { framed = window.top !== window; } catch { framed = true; }
+	if (framed) { document.documentElement.removeAttribute('data-cq-theme'); document.documentElement.classList.add('embed'); }
+	if (['relay', 'voltage'].includes(q.get('table'))) document.documentElement.dataset.table = q.get('table');
+</script>
 <style>
 	body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font-body); }
 	main { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
@@ -28,7 +37,32 @@
 	.lamp { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--neutral-800); }
 	.verdict.bad .lamp { background: var(--vermilion); box-shadow: 0 0 0.7rem var(--vermilion); }
 	.verdict.ok .lamp { background: var(--prussian); }
+	[data-table="relay"] #voltage, [data-table="voltage"] #relay { display: none; }
+	[data-table] main { grid-template-columns: 1fr; max-width: 48rem; margin: 0 auto; }
+	/* In the article: the site's colours (light or dark with the system), no box, no title. */
+	html.embed {
+		color-scheme: light dark;
+		--bg: transparent; --surface: var(--cq-surface, transparent); --border: var(--cq-border, #8884);
+		--text: var(--cq-text, CanvasText); --muted: var(--cq-muted, GrayText);
+		--accent: var(--cq-accent, steelblue); --accent-other: var(--cq-accent-other, tomato); --on-accent: var(--cq-on-accent, #fff);
+		--prussian: var(--cq-accent, steelblue); --prussian-soft: var(--cq-accent-soft, #4682b433);
+		--vermilion: var(--cq-accent-other, tomato); --vermilion-soft: var(--cq-accent-other-soft, #ff634733);
+		--neutral-800: var(--cq-border, #8884);
+	}
+	html.embed body { background: transparent; }
+	html.embed main { padding: 0.2rem; max-width: none; }
+	html.embed section { padding: 0.8rem 0.9rem; }
+	html.embed h2 { display: none; }
+	html.embed cq-bar { display: none; }
+	/* Phones: the long signal names wrap instead of pushing the table out of the frame. */
+	@media (max-width: 30rem) {
+		th { overflow-wrap: anywhere; }
+		th, td { padding: 0.3rem 0.2rem; }
+		.controls { gap: 0.4rem 0.6rem; }
+		.seg button { padding: 0.3rem 0.5rem; }
+	}
 </style>
+<cq-bar slug="tsal" item="truth-tables"></cq-bar>
 <main>
 	<section id="relay">
 		<h2 data-t="relayTitle"></h2>

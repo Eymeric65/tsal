@@ -3,7 +3,7 @@
 Cet article résume tout ce que j'ai fait personnellement sur le TSAL, quand je travaillais dans une équipe de Formula Student (EPSA, Centrale Lyon). Ce TSAL était adapté au règlement de la FSG 2023. Je ne garantis pas que ce **modèle de TSAL sera conforme au règlement**, et tout doit être bien compris par votre équipe pour passer le scrutineering.
 Ce guide parle surtout des composants clés du TSAL et de leur fonctionnement.
 
-*Mise à jour (décembre 2026) : l'article décrit maintenant exactement la V2.0 envoyée en production le 12/10/2024. Trois choses ont changé depuis la première version de cet article, elles sont listées plus bas dans « Ce qui a changé dans la V2.0 ». Toutes les images de schéma ci-dessous sont générées à partir du fichier KiCad lui-même, cliquez dessus pour les ouvrir en grand. Les fichiers ne sont plus dans un `.rar`, ils sont sur GitHub : [Eymeric65/tsal](https://github.com/Eymeric65/tsal).*
+*Mise à jour (décembre 2026) : l'article décrit maintenant exactement la V2.0 envoyée en production le 12/10/2024. Toutes les images de schéma ci-dessous sont générées à partir du fichier KiCad lui-même, cliquez dessus pour les ouvrir en grand. Les fichiers ne sont plus dans un `.rar`, ils sont sur GitHub : [Eymeric65/tsal](https://github.com/Eymeric65/tsal).*
 
 ## Vue d'ensemble de la carte
 
@@ -52,14 +52,10 @@ Pour ça, il faut que l'état voulu (intentionnel) des AIR arrive jusqu'au TSAL.
 
 La table suivante traduit la règle de verrouillage en une vraie table de vérité, qui permet de détecter si une sortie de relais est en défaut ou non (par rapport à l'état intentionnel). Les relais sont normalement ouverts, donc envoyer 12 V les ferme.
 
-| Relais | Int | Sortie SCS | Int\_Logic | Rel\_Logic | Commentaire |
-| --- | --- | --- | --- | --- | --- |
-| Fermé | 12V | 0 | 1 | 0 | Pas de problème |
-| **Ouvert** | **12V** | **1** | **1** | **1** | **Défaut** |
-| Fermé | 0V | 0 | 0 | 0 | l'état intentionnel du contact utilisé (auxiliaire) est ouvert |
-| Ouvert | 0V | 0 | 0 | 1 | Pas de problème |
-
-*Table de vérité SCS de détection des défauts de relais*
+<figure class="tsal-fig tsal-table" id="table-relay">
+  <iframe src="/lab/tsal/lab/truth-tables/?lang=fr&amp;table=relay" title="Table de vérité des relais, cliquable" loading="lazy" style="display:block;width:100%;height:max(18rem, calc(30rem - 25vw));border:0"></iframe>
+  <figcaption>Table de vérité SCS de détection des défauts de relais · cliquez sur les entrées, la ligne en cours s'allume</figcaption>
+</figure>
 
 #### Table de vérité des défauts de détection de tension par rapport à l'état intentionnel
 
@@ -72,16 +68,10 @@ L'état intentionnel des relais menant à une détection de tension passe au 1 l
 
 La table suivante traduit la règle de verrouillage en une vraie table de vérité, qui permet de détecter si notre système de détection de tension est en défaut ou non. Notre mécanisme de détection de tension envoie un 1 logique quand aucune tension n'est détectée (VoltageAir\_Logic).
 
-| VoltageAIR | IntDetect | VoltageAir\_Logic | SCS | Commentaire |
-| --- | --- | --- | --- | --- |
-| 50 V | 1 | 0 | 0 | Pas de problème |
-| 50 V | 0 | 0 | 0 | Pas de tension intentionnelle |
-| **0 V** | **1** | **1** | **1** | **Défaut** |
-| 0 V | 0 | 1 | 0 | Pas de problème |
-
-*Table de vérité SCS de détection des défauts de tension*
-
-Si vous préférez jouer avec ces deux tables plutôt que de les lire, elles sont cliquables en bas de la page.
+<figure class="tsal-fig tsal-table" id="table-voltage">
+  <iframe src="/lab/tsal/lab/truth-tables/?lang=fr&amp;table=voltage" title="Table de vérité de la détection de tension, cliquable" loading="lazy" style="display:block;width:100%;height:max(18rem, calc(34rem - 25vw));border:0"></iframe>
+  <figcaption>Table de vérité SCS de détection des défauts de tension · cliquez sur les entrées, la ligne en cours s'allume</figcaption>
+</figure>
 
 ## Détail de la carte
 
@@ -133,7 +123,7 @@ Le règlement dit que toutes les autres entrées de la carte doivent être confo
   <figcaption>Fenêtre SCS (0,75 V à 4,25 V) et détection du DC-link, avec R39, R41 et R42 de la V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=scs-compliance">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
-C'est aussi dans ce bloc qu'on lit le signal du DC-link pour la lumière rouge, et c'est là que la V2.0 a le plus changé (voir *Ce qui a changé dans la V2.0* plus bas).
+C'est aussi dans ce bloc qu'on lit le signal du DC-link pour la lumière rouge.
 
 ### Mécanisme de la lumière rouge
 
@@ -231,14 +221,6 @@ Je récapitule chaque LED témoin avec sa condition d'allumage :
 -   **LED VoltageAIR** : s'allume quand la tension est sous 60 V
 -   **LED DC-Link** : s'allume quand la tension est au-dessus de 60 V (équivalent du rouge du TSAL qui clignote)
 
-## Ce qui a changé dans la V2.0
-
-La première version de cet article décrivait la V2.0 telle que je l'avais dessinée au départ. Trois choses ont changé avant la dernière production, et je préfère les montrer plutôt que de faire comme si la première était juste :
-
-1.  **Il manquait un pull-up sur la détection du DC-link.** Les deux comparateurs qui vérifient le signal du DC-link ont des sorties à collecteur ouvert, et j'avais oublié la résistance de pull-up. R39 (10k) est maintenant là. Sans elle, la sortie reste flottante quand les comparateurs la relâchent.
-2.  **Seuil de la lumière rouge.** Le signal du DC-link est maintenant comparé à **2,5 V** au lieu de 0,75 V avant d'autoriser le clignotement (R41 et R42, un pont diviseur 12k / 12k sur le 5 V).
-3.  **Brochage de l'ampli op.** Pendant un nettoyage de bibliothèque, l'ampli op simple (U2, SC-70-5) s'est retrouvé avec ses broches d'alimentation et de sortie inversées sur le PCB. Un jeu de Gerbers a été généré avec cette erreur en juin 2024. **Si vous avez une ancienne copie de ces fichiers, vérifiez la broche 2 (GND), la broche 4 (sortie) et la broche 5 (+5 V) de U2 avant de commander quoi que ce soit.**
-
 ## Simuler la carte
 
 La carte a maintenant son propre labo : **[ouvrir le labo TSAL](/lab/tsal/lab/sim/?lang=fr)**. La carte est dans une voiture, dessinée d'après le schéma du TSAC au-dessus : vous fermez les AIR et la précharge comme le ferait le VCU, le DC-link se charge, et les lumières verte et rouge réagissent. Des scénarios montrent un démarrage et un arrêt normaux, puis les pannes (relais bloqué ou soudé, capteur aveugle, câble coupé, panne à l'allumage), et vous pouvez casser des choses vous-même. Chaque figure de schéma au-dessus a aussi un lien qui ouvre le labo sur son bloc.
@@ -278,11 +260,11 @@ Tout est sur GitHub : **[Eymeric65/tsal](https://github.com/Eymeric65/tsal)**. V
 -   les fichiers Gerber et de perçage générés le 12/10/2024, ceux envoyés en production ;
 -   une image du schéma complet, pour le lire sans KiCad.
 
-Il n'y a plus de nomenclature. Celle que je donnais avant avait été exportée avant l'ajout des trois résistances ci-dessus, donc j'ai préféré l'enlever plutôt que d'en donner une fausse. Exportez-la à nouveau depuis KiCad, ça prend un clic.
+Il n'y a plus de nomenclature. Celle que je donnais avant avait été exportée avant les dernières modifications de la V2.0, donc j'ai préféré l'enlever plutôt que d'en donner une fausse. Exportez-la à nouveau depuis KiCad, ça prend un clic.
 
 ## Avertissement
 
-Ces fichiers sont exactement ceux envoyés au fabricant, mais je n'ai pas de rapport de test de cette version précise. Ils sont fournis « tels quels », j'ai peut-être fait des erreurs dans la conception (la partie V2.0 au-dessus le prouve ^^).
+Ces fichiers sont exactement ceux envoyés au fabricant, mais je n'ai pas de rapport de test de cette version précise. Ils sont fournis « tels quels », j'ai peut-être fait des erreurs dans la conception.
 
 Si vous voulez produire exactement cette carte, merci de garder mon logo dessus. Il n'a rien à voir avec mon ancienne équipe de FS, il veut juste dire que c'est moi qui l'ai faite ^^.
 
