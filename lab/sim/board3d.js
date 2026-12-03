@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { leds } from './model.js';
 
 export async function mount(el) {
-	// Served gzipped (10 MB -> 1.3 MB): unpack it here, whatever the server does with .glb.
+	// Served gzipped (4 MB -> 1.3 MB): unpack it here, whatever the server does with .glb.
 	// (If the server already sent it with Content-Encoding: gzip, the bytes arrive unpacked.)
 	let buf = await (await fetch(new URL('./board.glb.gz', import.meta.url))).arrayBuffer();
 	const head = new Uint8Array(buf, 0, 2);
@@ -14,16 +14,24 @@ export async function mount(el) {
 	const gltf = await new GLTFLoader().parseAsync(buf, '');
 
 	const renderer = new THREE.WebGLRenderer({ antialias: true });
-	renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+	renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
 	el.replaceChildren(renderer.domElement);
 	const scene = new THREE.Scene();
 	scene.background = new THREE.Color(getComputedStyle(el).getPropertyValue('--bg').trim() || '#111');
-	scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.2));
-	const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+	scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.3));
+	const sun = new THREE.DirectionalLight(0xffffff, 1.8);
 	sun.position.set(1, 2, 1.5);
 	scene.add(sun);
 
 	const board = gltf.scene;
+	// The silkscreen sits on the solder mask, a hair above it: pull it forward so it never
+	// flickers through, and draw the translucent mask without hiding what is on it.
+	board.traverse((o) => {
+		const m = o.material;
+		if (!m) return;
+		if (m.name === 'silkscreen') Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+		if (m.name === 'soldermask') Object.assign(m, { depthWrite: false });
+	});
 	scene.add(board);
 	const box = new THREE.Box3().setFromObject(board);
 	const size = box.getSize(new THREE.Vector3());
@@ -76,19 +84,29 @@ export async function mount(el) {
 	};
 	new ResizeObserver(resize).observe(el);
 	resize();
-	let visible = true;
+	// Draw only when something moved: the camera (drag, zoom, damping) or a light (update()).
+	let visible = true, dirty = true;
 	new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(el);
+	controls.addEventListener('change', () => (dirty = true));
+	new ResizeObserver(() => (dirty = true)).observe(el);
 	renderer.setAnimationLoop(() => {
 		if (!visible) return;
 		controls.update();
+		if (!dirty) return;
+		dirty = false;
 		renderer.render(scene, camera);
 	});
 
 	return {
 		update(o) {
-			for (const [ref, , lit] of leds(o)) glows.get(ref) && (glows.get(ref).material.opacity = lit);
-			glows.get('J5') && (glows.get('J5').material.opacity = o.green ? 1 : 0);
-			glows.get('J9') && (glows.get('J9').material.opacity = o.red ? 1 : 0);
+			// Called on every simulation step: redraw only when a light actually changed.
+			const set = (ref, v) => {
+				const g = glows.get(ref);
+				if (g && g.material.opacity !== v) (g.material.opacity = v), (dirty = true);
+			};
+			for (const [ref, , lit] of leds(o)) set(ref, lit);
+			set('J5', o.green ? 1 : 0);
+			set('J9', o.red ? 1 : 0);
 		},
 	};
 }
