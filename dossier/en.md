@@ -3,7 +3,7 @@
 This article sums up everything I did personally on the TSAL, when I was working in a Formula Student team (EPSA, Centrale Lyon). This TSAL was designed for the rules of FSG 2023. I don't guarantee that this **TSAL model will be rule compliant**, and everything needs to be well understood by your team in order to pass scrutineering.
 This guide is more about what the key components of the TSAL are and how they work.
 
-*Update (December 2026): the article now describes the exact V2.0 that was sent to production on 2024-10-12. Three things changed since the first version of this post, they are listed further down in "What changed in V2.0". Every schematic picture below is generated from the KiCad file itself, click on one to open it full size. The files are not a `.rar` anymore, they live on GitHub: [Eymeric65/tsal](https://github.com/Eymeric65/tsal).*
+*Update (December 2026): the article now describes the exact V2.0 that was sent to production on 2024-10-12. Every schematic picture below is generated from the KiCad file itself, click on one to open it full size. The files are not a `.rar` anymore, they live on GitHub: [Eymeric65/tsal](https://github.com/Eymeric65/tsal).*
 
 ## Card overview
 
@@ -52,14 +52,10 @@ To do this we need to have the intentional state of the AIRs coming to the TSAL.
 
 The following table translates the latching rule into an actual truth table that enables us to detect whether or not a relay output is faulty (following the intentional state). The relays are normally opened, so sending 12 V will close them.
 
-| Relay | Int | SCS Output | Int\_Logic | Rel\_Logic | Commentary |
-| --- | --- | --- | --- | --- | --- |
-| Closed | 12V | 0 | 1 | 0 | No issue |
-| **Opened** | **12V** | **1** | **1** | **1** | **Faulty** |
-| Closed | 0V | 0 | 0 | 0 | the intentional state of the used (auxiliary) contact is opened |
-| Opened | 0V | 0 | 0 | 1 | No issue |
-
-*SCS truth table, relays fault detection*
+<figure class="tsal-fig tsal-table" id="table-relay">
+  <iframe src="/lab/tsal/lab/truth-tables/?lang=en&amp;table=relay" title="Relay truth table, clickable" loading="lazy" style="display:block;width:100%;height:max(18rem, calc(30rem - 25vw));border:0"></iframe>
+  <figcaption>SCS truth table, relays fault detection · click the inputs, the current row lights up</figcaption>
+</figure>
 
 #### Voltage detection intentional fault truth table
 
@@ -72,16 +68,10 @@ The intentional relay state leading to a voltage detection is set to logic 1 whe
 
 The following table translates the latching rule into an actual truth table that enables us to detect whether or not our voltage detection system is faulty. Our voltage detection mechanism sends logic 1 when no voltage is detected (VoltageAir\_Logic).
 
-| VoltageAIR | IntDetect | VoltageAir\_Logic | SCS | Commentary |
-| --- | --- | --- | --- | --- |
-| 50 V | 1 | 0 | 0 | No issue |
-| 50 V | 0 | 0 | 0 | No intentional voltage |
-| **0 V** | **1** | **1** | **1** | **Faulty** |
-| 0 V | 0 | 1 | 0 | No issue |
-
-*SCS truth table, voltage fault detection*
-
-If you want to play with these two tables instead of reading them, they are clickable at the bottom of the page.
+<figure class="tsal-fig tsal-table" id="table-voltage">
+  <iframe src="/lab/tsal/lab/truth-tables/?lang=en&amp;table=voltage" title="Voltage detection truth table, clickable" loading="lazy" style="display:block;width:100%;height:max(18rem, calc(34rem - 25vw));border:0"></iframe>
+  <figcaption>SCS truth table, voltage fault detection · click the inputs, the current row lights up</figcaption>
+</figure>
 
 ## Card breakdown
 
@@ -133,7 +123,7 @@ The rules state that all the other inputs of the card need to be SCS rule compli
   <figcaption>SCS window (0.75 V to 4.25 V) and DC-link detection, with R39, R41 and R42 of V2.0 · <a href="/lab/tsal/docs/article/blocks/scs-compliance-full.webp">Open full size ▶</a> · <a href="/lab/tsal/lab/sim/?lang=en#block=scs-compliance">Open in the lab ▶</a></figcaption>
 </figure>
 
-This is also the block where the DC-link signal is read for the red light, and where V2.0 changed the most (see *What changed in V2.0* below).
+This is also the block where the DC-link signal is read for the red light.
 
 ### Red light mechanism
 
@@ -231,14 +221,6 @@ I will sum up each LED indicator with its respective lighting condition:
 -   **VoltageAIR LED**: lights up when the voltage is under 60 V
 -   **DC-Link LED**: lights up when the voltage is above 60 V (equivalent of the TSAL red flashing)
 
-## What changed in V2.0
-
-The first version of this post described the V2.0 as I first drew it. Three things changed before the last production, and I prefer to show them than to pretend the first one was right:
-
-1.  **A pull-up was missing on the DC-link detection.** The two comparators that check the DC-link signal have open collector outputs, and I forgot the pull-up resistor. R39 (10k) is now there. Without it the output just floats when the comparators release it.
-2.  **Red light threshold.** The DC-link signal is now compared to **2.5 V** instead of 0.75 V before it enables the flashing (R41 and R42, a 12k / 12k divider on the 5 V).
-3.  **Op-amp pinout.** During a library cleanup, the single op-amp (U2, SC-70-5) ended up with its supply and output pins swapped on the PCB. A set of Gerbers was generated with this mistake in June 2024. **If you have an older copy of these files, check pin 2 (GND), pin 4 (output) and pin 5 (+5 V) of U2 before ordering anything.**
-
 ## Simulate the card
 
 The card now has its own lab: **[open the TSAL lab](/lab/tsal/lab/sim/?lang=en)**. The card sits in a car, drawn after the TSAC schematic above: you close the AIRs and the precharge like the VCU would, the DC-link charges, and the green and red lights react. Guided tours show a normal start and stop, then the failures (stuck or welded relay, blind sensor, cut cable, fault at power-up), and you can break things yourself. Every schematic figure above also has a link that opens the lab on its block.
@@ -278,11 +260,11 @@ Everything is on GitHub: **[Eymeric65/tsal](https://github.com/Eymeric65/tsal)**
 -   the Gerber and drill files generated on 2024-10-12, the ones sent to production;
 -   a picture of the full schematic, to read it without KiCad.
 
-There is no bill of materials anymore. The one I gave before was exported before the three resistors above were added, so I preferred to remove it than to give a wrong one. Export it again from KiCad, it takes one click.
+There is no bill of materials anymore. The one I gave before was exported before the last changes of V2.0, so I preferred to remove it than to give a wrong one. Export it again from KiCad, it takes one click.
 
 ## Disclaimer
 
-These files are the exact state that was sent to the manufacturer, but I don't have a test report of this exact version. The files are given "as is", I may have done mistakes in the making (the V2.0 section above proves it ^^).
+These files are the exact state that was sent to the manufacturer, but I don't have a test report of this exact version. The files are given "as is", I may have done mistakes in the making.
 
 If you want to produce this exact card, please keep my logo on it. It isn't related to my former FS team, it just means that I made it ^^.
 

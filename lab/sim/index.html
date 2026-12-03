@@ -6,14 +6,15 @@
 <link rel="icon" href="https://eymeric.me/favicon.svg" type="image/svg+xml">
 <!-- My brand comes from eymeric.me (not kept in this public repo); without it the page stays plain dark. -->
 <link rel="stylesheet" href="https://eymeric.me/kit/v1/brand.css">
-<script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
-<link rel="stylesheet" href="../common/theme.css">
+<!-- The import map comes before any module script: Firefox ignores it otherwise. -->
 <script type="importmap">
 	{ "imports": {
 		"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
 		"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 	} }
 </script>
+<script type="module" src="https://eymeric.me/kit/v1/kit.js"></script>
+<link rel="stylesheet" href="../common/theme.css">
 <style>
 	:root { --lamp-green: #3fd47a; --lamp-red: var(--vermilion); --led: #ff5a3c; }
 	* { box-sizing: border-box; }
@@ -25,7 +26,7 @@
 	.work, .stack { display: grid; gap: 1rem; min-width: 0; }
 	.work { gap: 0; }
 	.work > [role=tabpanel], .viewer > [role=tabpanel] { border-top-left-radius: 0; }
-	.viewer { position: sticky; top: 0.5rem; height: calc(100dvh - 1rem); display: flex; flex-direction: column; min-width: 0; }
+	.viewer { position: sticky; top: calc(var(--cq-bar-h, 0px) + 0.5rem); height: calc(100dvh - var(--cq-bar-h, 0px) - 1rem); display: flex; flex-direction: column; min-width: 0; }
 	.viewer > .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 	.viewer .viewport, .viewer #three { flex: 1; height: auto; min-height: 0; }
 	@media (max-width: 60rem) {
@@ -131,6 +132,7 @@
 	.carsvg .relaybtn:hover rect { stroke: var(--accent); }
 </style>
 
+<cq-bar slug="tsal" item="lab"></cq-bar>
 <header class="head">
 	<p class="eyebrow">TSAL V2.0</p>
 	<h1 data-t="title"></h1>

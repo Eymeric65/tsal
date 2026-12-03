@@ -410,8 +410,15 @@ function openTab(group, id) {
 document.querySelectorAll('[role=tab]').forEach((b) => (b.onclick = () => openTab(b.dataset.group, b.dataset.tab)));
 $('#load3d').onclick = async () => {
 	$('#load3d').disabled = true;
-	const m = await import('./board3d.js');
-	board3d = await m.mount($('#three'));
+	try {
+		const m = await import('./board3d.js');
+		board3d = await m.mount($('#three'));
+	} catch (err) {
+		// Say it instead of leaving a dead button (old browser, no WebGL, blocked CDN).
+		console.error(err);
+		$('#load3d').disabled = false;
+		$('#three').append(Object.assign(document.createElement('p'), { className: 'help', textContent: `${t('load3dFail')} ${err.message ?? err}` }));
+	}
 };
 /** Shows a block of lab/blocks.json on the schematic (from a signal name or a #block= link). */
 async function showBlock(id) {

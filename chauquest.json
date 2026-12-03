@@ -5,7 +5,7 @@
 	"tier": "dossier",
 	"side": "engineering",
 	"date": "2024-01-22",
-	"updated": "2026-12-02",
+	"updated": "2026-12-03",
 	"title": {
 		"en": "In-depth review of the TSAL: design and explanation",
 		"fr": "Le TSAL en détail : conception et explications",
@@ -37,7 +37,7 @@
 			"kind": "experiment",
 			"id": "truth-tables",
 			"path": "lab/truth-tables/",
-			"display": "embed",
+			"thumb": "docs/article/truth-tables.webp",
 			"title": { "en": "The two truth tables, clickable", "fr": "Les deux tables de vérité, cliquables", "ja": "2つの真理値表（クリックできます）" },
 			"summary": {
 				"en": "Set the relay, the intentional state and the measured voltage, and see when the green light latches off.",
