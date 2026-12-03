@@ -197,11 +197,11 @@ Le règlement de la Formula Student dit qu'on peut avoir un délai entre le déf
 
 <!-- figure:delay -->
 <figure class="tsal-fig" id="fig-delay">
-  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Délai du défaut (environ 300 ms, réglé avec le trimmer)" loading="lazy" /></a>
-  <figcaption>Délai du défaut (environ 300 ms, réglé avec le trimmer) · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=delay">Ouvrir dans le labo ▶</a></figcaption>
+  <a href="/lab/tsal/docs/article/blocks/delay-full.webp"><img src="../docs/article/blocks/delay.webp" alt="Délai du défaut, réglé avec le trimmer RV1" loading="lazy" /></a>
+  <figcaption>Délai du défaut, réglé avec le trimmer RV1 · <a href="/lab/tsal/docs/article/blocks/delay-full.webp">Ouvrir en grand ▶</a> · <a href="/lab/tsal/lab/sim/?lang=fr#block=delay">Ouvrir dans le labo ▶</a></figcaption>
 </figure>
 
-Ce système retarde « Int log » d'une valeur qu'on peut choisir avec la résistance variable (autour de 300 ms). Une LED est câblée de façon à s'allumer quand INT est à l'état bas (système déclenché).
+Ce système retarde « Int log » d'une valeur qu'on peut choisir avec la résistance variable RV1 : délai = 0,86 s × ln(5 V / tension du curseur). Pour qu'un défaut déjà présent à l'allumage soit aussi verrouillé, il faut le régler à 0,8 s ou plus (curseur à 2 V ou moins) ; à 300 ms (3,5 V), il ne l'est pas. La note sur le schéma dit la même chose. Une LED est câblée de façon à s'allumer quand INT est à l'état bas (système déclenché).
 
 #### Driver de la LED verte
 

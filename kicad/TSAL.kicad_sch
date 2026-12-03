@@ -12086,39 +12086,6 @@
 		)
 		(uuid "28456816-4ec0-471a-8ef6-8ff290f30997")
 	)
-	(text "ADDED"
-		(exclude_from_sim no)
-		(at 17.78 248.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "37fc0879-812d-4b1e-942a-d383b88e8d51")
-	)
-	(text "Changed to 5V"
-		(exclude_from_sim no)
-		(at 215.9 181.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d03d9df-558b-4c94-8112-a7ad95d52877")
-	)
-	(text "Est-ce que il faut décharger ca ? pour reset"
-		(exclude_from_sim no)
-		(at 294.64 245.872 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5747b729-3e8a-4466-affa-ab55bb395a20")
-	)
 	(text "Green Connector Input"
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
@@ -12140,28 +12107,6 @@
 		)
 		(uuid "5e699cda-a58e-4846-9fff-19c348c4987c")
 	)
-	(text "Filtrage ?"
-		(exclude_from_sim no)
-		(at 212.852 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6f3a0f40-7389-41ef-a8e5-10d2900e15db")
-	)
-	(text "ADDED"
-		(exclude_from_sim no)
-		(at 240.03 237.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7153a1c9-c823-49d3-9c83-99c7e82ff490")
-	)
 	(text "Em protection"
 		(exclude_from_sim no)
 		(at 99.06 259.08 0)
@@ -12172,39 +12117,6 @@
 			(justify left bottom)
 		)
 		(uuid "73f088ed-cb07-49be-8889-166450ab370c")
-	)
-	(text "A voir si il y en a besoin :O"
-		(exclude_from_sim no)
-		(at 148.844 189.738 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bfe4434-bf84-4b15-8058-fdd7fdc56bef")
-	)
-	(text "Ajouter Init State"
-		(exclude_from_sim no)
-		(at 275.844 193.548 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8195fd98-75e5-4a0a-9350-a76330bda06d")
-	)
-	(text "Pull down en sortie ou en entré du buffer ? "
-		(exclude_from_sim no)
-		(at 257.302 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9d56cce9-76ef-4eb1-b52e-78bc54df460a")
 	)
 	(text "Alimentation\n"
 		(exclude_from_sim no)
@@ -12228,17 +12140,6 @@
 		)
 		(uuid "b52870a1-2c46-4f8b-a230-08b60dfb6bec")
 	)
-	(text "G6 G11 G12 changed"
-		(exclude_from_sim no)
-		(at 21.59 166.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bc34033a-41ab-4634-a6bb-e2e52abef11c")
-	)
 	(text "Red act"
 		(exclude_from_sim no)
 		(at 16.51 214.63 0)
@@ -12249,17 +12150,6 @@
 			(justify left bottom)
 		)
 		(uuid "c1c3025f-fd27-4619-a364-690cbf8fe6ba")
-	)
-	(text "Strange behavior on Rising edge"
-		(exclude_from_sim no)
-		(at 260.604 191.008 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c302a88d-0bf3-44c6-90c8-f92d5d8d15b9")
 	)
 	(text "Discharge init"
 		(exclude_from_sim no)
@@ -12283,17 +12173,6 @@
 		)
 		(uuid "cf2bb065-b44c-4607-9747-cfccc971813f")
 	)
-	(text "25 capa need"
-		(exclude_from_sim no)
-		(at 34.29 280.67 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d08a80ad-3223-43f9-92c6-0fed1ecd5ab1")
-	)
 	(text "Logic Tab"
 		(exclude_from_sim no)
 		(at 21.59 62.23 0)
@@ -12316,7 +12195,18 @@
 		)
 		(uuid "d8ac590f-ce60-4e3a-883f-47e4b0317ce8")
 	)
-	(text "SCS 300ms Delay\n"
+	(text "How to set RV1:\nDelay = 0.86 s × ln(5 V / Vw)\nVw = RV1 wiper (pin 2), lower\nwhen turned towards CW (GND).\nTo latch a fault already there\nat power-up: Vw ≤ 2 V (≥ 0.8 s).\n3.5 V gives 0.3 s: not latched."
+		(exclude_from_sim no)
+		(at 204.47 163.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "506bb499-3233-401b-ad65-73dfa3d57905")
+	)
+	(text "SCS fault delay, set with RV1"
 		(exclude_from_sim no)
 		(at 203.2 133.35 0)
 		(effects
