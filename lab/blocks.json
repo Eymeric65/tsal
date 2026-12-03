@@ -136,9 +136,9 @@
 				186.944
 			],
 			"caption": {
-				"en": "Fault delay (about 300 ms, set with the trimmer)",
-				"fr": "Délai du défaut (environ 300 ms, réglé avec le trimmer)",
-				"ja": "故障の遅延（約300ms、トリマで調整）"
+				"en": "Fault delay, set with the trimmer RV1",
+				"fr": "Délai du défaut, réglé avec le trimmer RV1",
+				"ja": "故障の遅延（トリマRV1で調整）"
 			}
 		},
 		{
